@@ -1,0 +1,43 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-17T09:00:00Z" },
+  "title": "Stillness — Habit Tracker Design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "Onboarding · Welcome", "is_interactive": true },
+    "Promise.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "Onboarding · A gentle promise", "is_interactive": true },
+    "Choose.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "Onboarding · First habits", "is_interactive": true },
+    "Today.dc.html": { "x": 0, "y": 1300, "w": 390, "h": 844, "title": "Today · Morning", "is_interactive": true },
+    "AddHabit.dc.html": { "x": 470, "y": 1300, "w": 390, "h": 1540, "title": "Add a habit · full scroll", "is_interactive": true },
+    "Progress.dc.html": { "x": 940, "y": 1300, "w": 390, "h": 1220, "title": "Progress · Week & month", "is_interactive": true },
+    "Reflect.dc.html": { "x": 1410, "y": 1300, "w": 390, "h": 1480, "title": "Daily reflection · full scroll", "is_interactive": true },
+    "Evening.dc.html": { "x": 0, "y": 3300, "w": 390, "h": 844, "title": "Today · Evening, all tended", "is_interactive": true },
+    "Empty.dc.html": { "x": 470, "y": 3300, "w": 390, "h": 844, "title": "Today · Empty page", "is_interactive": true },
+    "EditHabit.dc.html": { "x": 940, "y": 3300, "w": 390, "h": 1340, "title": "Edit a habit · full scroll", "is_interactive": true },
+    "Desktop.dc.html": { "x": 0, "y": 5100, "w": 1440, "h": 940, "title": "Desktop · Today", "expand": "fill", "is_interactive": true },
+    "System.dc.html": { "x": 1520, "y": 5100, "w": 1280, "h": 4080, "title": "Design language" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Promise.dc.html",
+    "Choose.dc.html",
+    "Today.dc.html",
+    "AddHabit.dc.html",
+    "Progress.dc.html",
+    "Reflect.dc.html",
+    "Evening.dc.html",
+    "Empty.dc.html",
+    "EditHabit.dc.html",
+    "Desktop.dc.html",
+    "System.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -300, "text": "Gentle onboarding", "kind": "title1", "maxW": 1330 },
+    "t2": { "x": 0, "y": 1004, "text": "The daily ritual", "kind": "title1", "maxW": 1800 },
+    "t3": { "x": 0, "y": 3000, "text": "Moments & states", "kind": "title1", "maxW": 1330 },
+    "t4": { "x": 0, "y": 4800, "text": "Desktop & design language", "kind": "title1", "maxW": 2800 },
+    "start": { "x": -460, "y": 0, "w": 360, "text": "Start here — press Play on Welcome. Every screen links through: tap habits to check them off, build one in Add a habit, flip Week / Month in Progress, and keep a reflection at the end of the day.", "size": "m", "fill": "green" }
+  },
+  "designSystems": []
+}

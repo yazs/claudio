@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--mid:#A5B39C;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--mid:#9EA67C;--tone:#5B6845}
+.c-sand{--tint:#F2E8D6;--mid:#D2BC93;--tone:#8C7147}
+.c-dusk{--tint:#F2E4DC;--mid:#CDA391;--tone:#90604E}
+.c-mist{--tint:#E1E8E9;--mid:#A3B6BA;--tone:#536F76}
+.c-stone{--tint:#EBE6DE;--mid:#BBB2A5;--tone:#6C6458}
+.c-all{--tint:#ECE6DA;--mid:#B7AE9F;--tone:#5B6845}
+.section-label{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:17px;color:#5C574C}
+.section-label::after{content:"";flex:1;height:1px;background:#E3DCCF}
+.seg{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:210px;padding:4px;border-radius:999px;background:#ECE6DA}
+.seg-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#FBF9F4;box-shadow:0 1px 2px rgba(45,43,38,.08);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.seg.month .seg-thumb{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;min-height:40px;border-radius:999px;font-size:14px;font-weight:500;color:#5C574C;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#2D2B26}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.disc{width:34px;height:34px;border-radius:50%;border:1px solid #D9D1C2;display:grid;place-items:center}
+.disc.today{border:1.5px solid #5B6845}
+.disc.future{border:1px dashed #D3CABA}
+.disc .fill{border-radius:50%;background:#5B6845;opacity:.82;transition:width .6s cubic-bezier(.22,.61,.36,1),height .6s cubic-bezier(.22,.61,.36,1)}
+.wrow{padding:12px 0;border-bottom:1px solid #E3DCCF}
+.g-sm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone)}
+.wd{justify-self:center;align-self:center;border-radius:50%}
+.wd.kept{width:10px;height:10px;background:var(--tone)}
+.wd.quiet{width:6px;height:6px;background:#D9D1C2}
+.wd.open{width:10px;height:10px;border:1.5px solid var(--tone);opacity:.7}
+.wd.future{width:4px;height:4px;background:#E3DCCF}
+.rail{display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #E3DCCF;background:#FBF9F4;font-size:14px;color:#2D2B26;transition:background-color .3s ease,border-color .3s ease}
+.chip:hover{border-color:#D3CABA}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.chip.on{background:var(--tint);border-color:var(--tone)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:54px;padding-top:4px}
+.cell .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#2D2B26;transition:background-color .45s ease,color .45s ease}
+.cell.future .num{color:#736D60}
+.cell.today .num{box-shadow:inset 0 0 0 1.5px #5B6845;font-weight:600}
+.cell.kept .num{background:var(--mid);color:#2D2B26}
+.cdots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:22px}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--tone)}
+.moon-o{fill:#ECE6DA;stroke:#8C8577;stroke-width:1.2}
+.moon-f{fill:#5B6845}
+.moon.none .moon-o{fill:none;stroke:#C9C0B0;stroke-dasharray:2 3}
+.moon.today .moon-o{fill:none;stroke:#5B6845;stroke-dasharray:2 3}
+.tabs{flex:none;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 20px 26px;border-top:1px solid #E3DCCF;background:#F5F1E9}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;min-height:52px;padding-top:8px;border-radius:14px;color:#736D60;font-size:12px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:color .25s}
+.tab:hover{color:#2D2B26}
+.tab[aria-current="page"]{color:#2D2B26}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:-9px;width:20px;height:2px;border-radius:2px;background:#5B6845}
+.dots-ic circle{fill:currentColor}
+@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.settle{animation:settle .7s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main style="width: 390px; height: 1220px; display: flex; flex-direction: column; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 0 24px 32px">
+    <div style="display: flex; align-items: center; min-height: 44px; margin-top: 48px">
+      <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Your rhythm</p>
+    </div>
+    <h1 style="margin: 12px 0 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em">{{titleLead}} <em style="font-style: italic; color: #5B6845">so far.</em></h1>
+    <div class="seg {{segClass}}" style="margin-top: 20px">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" aria-pressed="{{weekPressed}}" onClick="{{showWeek}}">Week</button>
+      <button type="button" aria-pressed="{{monthPressed}}" onClick="{{showMonth}}">Month</button>
+    </div>
+
+    <sc-if value="{{isWeek}}" hint-placeholder-val="{{ true }}">
+      <div>
+        <p class="settle" style="margin: 26px 0 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.45; color: #5C574C">You showed up on five of six days. Thursday was quiet — that’s part of the rhythm, too.</p>
+
+        <ol class="strip settle d1" style="list-style: none; margin: 26px 0 0; padding: 0">
+          <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+            <li style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+              <span class="sr">{{d.label}}</span>
+              <span aria-hidden="true" style="font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #736D60">{{d.letter}}</span>
+              <span class="disc {{d.ring}}" aria-hidden="true"><span class="fill" style="width: {{d.size}}px; height: {{d.size}}px"></span></span>
+              <span aria-hidden="true" style="font-size: 13px; color: #5C574C">{{d.date}}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <section class="settle d2" style="margin-top: 30px" aria-labelledby="each">
+          <h2 id="each" class="section-label">Each habit, this week</h2>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{rows}}" as="h" hint-placeholder-count="6">
+              <li class="wrow c-{{h.color}}">
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="g-sm" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="17" height="17"><path d="{{h.icon}}"></path></svg></span>
+                  <span style="flex: 1; font-size: 15px; font-weight: 500">{{h.name}}</span>
+                  <span style="font-size: 13px; color: #5C574C">{{h.count}}</span>
+                </div>
+                <div class="strip" aria-hidden="true" style="margin-top: 10px; height: 12px">
+                  <sc-for list="{{h.dots}}" as="x" hint-placeholder-count="7"><span class="wd {{x.c}}"></span></sc-for>
+                </div>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <div class="settle d3" style="margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: #ECE6DA">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #5C574C">A small noticing</p>
+          <p style="margin: 8px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45; color: #2D2B26">Mornings seem to suit you. Most of what you kept this week happened before nine.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isMonth}}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p class="settle" style="margin: 26px 0 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.45; color: #5C574C">{{monthSummary}}</p>
+
+        <div class="rail settle d1" style="margin-top: 22px" role="group" aria-label="Show habit">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="7">
+            <button class="chip c-{{f.color}} {{f.on}}" type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}"><span class="dot" aria-hidden="true"></span>{{f.name}}</button>
+          </sc-for>
+        </div>
+
+        <div class="settle d2" style="margin-top: 20px">
+          <div class="cal" aria-hidden="true" style="margin-bottom: 4px">
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">M</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">T</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">W</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">T</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">F</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">S</span>
+            <span style="text-align: center; font-size: 12px; font-weight: 500; color: #736D60">S</span>
+          </div>
+          <div class="cal">
+            <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+              <div class="cell {{c.cls}}">
+                <span class="sr">{{c.label}}</span>
+                <span class="num" aria-hidden="true">{{c.num}}</span>
+                <span class="cdots" aria-hidden="true"><sc-for list="{{c.dots}}" as="k"><span class="cdot c-{{k.color}}"></span></sc-for></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <section class="settle d3" style="margin-top: 26px" aria-labelledby="felt">
+          <h2 id="felt" class="section-label">How October felt</h2>
+          <ul style="list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{moons}}" as="m" hint-placeholder-count="17">
+              <li class="moon {{m.cls}}" style="display: grid; place-items: center">
+                <span class="sr">{{m.label}}</span>
+                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="{{m.d}}"></path></svg>
+              </li>
+            </sc-for>
+          </ul>
+          <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">Mostly steady and light, with a couple of tender days — and one radiant Sunday.</p>
+        </section>
+
+        <div class="settle d4" style="margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: #ECE6DA">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #5C574C">A small noticing</p>
+          <p style="margin: 8px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45; color: #2D2B26">{{companion}}</p>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="Today.dc.html">
+      <svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 9V6M6.6 11.4L4.9 9.7M17.4 11.4l1.7-1.7"></path></svg>
+      <span>Today</span>
+    </a>
+    <a class="tab" href="Progress.dc.html" aria-current="page">
+      <svg class="dots-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="6" cy="6" r="1.5"></circle><circle cx="12" cy="6" r="1.5"></circle><circle cx="18" cy="6" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle><circle cx="6" cy="18" r="1.5"></circle><circle cx="12" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle></svg>
+      <span>Progress</span>
+    </a>
+    <a class="tab" href="Reflect.dc.html">
+      <svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 4zM4 15.5c1.3 0 2.7-1.5 4-1.5s2.7 1.5 4 1.5 2.7-1.5 4-1.5 2.7 1.5 4 1.5M7 19.5c1 0 2-1 3-1s2 1 3 1 2-1 3-1"></path></svg>
+      <span>Reflect</span>
+    </a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view":{"editor":"enum","options":["week","month"],"default":"week"},"$preview":{"width":390,"height":1220}}'>
+const ICONS = {
+  read: 'M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13',
+  move: 'M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4',
+  meditate: 'M19 12a7 7 0 1 1-3.5-6.06',
+  journal: 'M4.5 19.5l3.8-.9L18.8 8.1a2.1 2.1 0 0 0-3-3L5.4 15.7l-.9 3.8zM14.3 6.6l3 3',
+  water: 'M12 3.8c3 3.5 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.2 5.5-9.7z',
+  rest: 'M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z'
+};
+const HABITS = [
+  { id: 'meditate', name: 'Meditate', color: 'sage', icon: 'meditate' },
+  { id: 'walk', name: 'Morning walk', color: 'moss', icon: 'move' },
+  { id: 'water', name: 'Drink water', color: 'mist', icon: 'water' },
+  { id: 'journal', name: 'Journal', color: 'dusk', icon: 'journal' },
+  { id: 'read', name: 'Read', color: 'sand', icon: 'read' },
+  { id: 'rest', name: 'Rest', color: 'stone', icon: 'rest' }
+];
+// Mon 12 – Sat 17 October; Thursday the 15th was a quiet day.
+const WEEK = {
+  meditate: [1, 1, 1, 0, 1, 1], walk: [1, 0, 1, 0, 1, 1], water: [1, 1, 0, 0, 1, 0],
+  journal: [1, 1, 1, 0, 0, 0], read: [1, 0, 1, 0, 1, 0], rest: [0, 1, 1, 0, 1, 0]
+};
+const RATE = { meditate: 0.85, walk: 0.7, water: 0.6, journal: 0.55, read: 0.72, rest: 0.5 };
+const TODAY = 17;
+const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three',
+  'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty', 'thirty-one'];
+const MOON = [
+  'M16 5a11 11 0 0 1 0 22a8 11 0 0 0 0-22z',
+  'M16 5a11 11 0 0 1 0 22a4 11 0 0 0 0-22z',
+  'M16 5a11 11 0 0 1 0 22z',
+  'M16 5a11 11 0 0 1 0 22a5 11 0 0 1 0-22z',
+  'M16 5a11 11 0 0 1 0 22a11 11 0 0 1 0-22z'
+];
+const MOOD_NAMES = ['Heavy', 'Tender', 'Steady', 'Light', 'Radiant'];
+const MOODS = { 1: 2, 2: 3, 3: 3, 4: 4, 5: 2, 6: 1, 7: 2, 8: 2, 9: 3, 11: 3, 12: 2, 13: 3, 14: 2, 15: 1, 16: 3 };
+
+function kept(hi, id, d) {
+  if (d > TODAY) return false;
+  if (d >= 12) return WEEK[id][d - 12] === 1;
+  const r = Math.abs(Math.sin(d * 12.9898 + hi * 78.233) * 43758.5453) % 1;
+  return r < RATE[id];
+}
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { view: null, filter: 'all' };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const view = st.view || this.props.view || 'week';
+    const filter = st.filter || 'all';
+    const isWeek = view === 'week';
+
+    const week = LETTERS.map((letter, i) => {
+      const date = 12 + i;
+      const n = HABITS.filter((h, hi) => kept(hi, h.id, date)).length;
+      const future = date > TODAY;
+      return {
+        letter, date,
+        size: n ? Math.round(8 + (n / HABITS.length) * 18) : 0,
+        ring: future ? 'future' : date === TODAY ? 'today' : '',
+        label: DAY_NAMES[i] + ' ' + date + (future ? ', still ahead' : ': ' + n + ' of ' + HABITS.length + ' kept')
+      };
+    });
+
+    const rows = HABITS.map((h, hi) => {
+      const days = LETTERS.map((l, i) => {
+        const date = 12 + i;
+        if (date > TODAY) return { c: 'future' };
+        if (kept(hi, h.id, date)) return { c: 'kept' };
+        return { c: date === TODAY ? 'open' : 'quiet' };
+      });
+      const n = days.filter((x) => x.c === 'kept').length;
+      return { ...h, icon: ICONS[h.icon], dots: days, count: n === 1 ? '1 day' : n + ' days' };
+    });
+
+    let showedUp = 0;
+    const totals = HABITS.map(() => 0);
+    for (let d = 1; d <= TODAY; d++) {
+      let any = false;
+      HABITS.forEach((h, hi) => { if (kept(hi, h.id, d)) { totals[hi]++; any = true; } });
+      if (any) showedUp++;
+    }
+    const best = totals.indexOf(Math.max.apply(null, totals));
+
+    const cells = [];
+    for (let i = 0; i < 3; i++) cells.push({ num: '', cls: 'blank', dots: [], label: '' });
+    for (let d = 1; d <= 31; d++) {
+      const future = d > TODAY;
+      const keptHabits = HABITS.filter((h, hi) => kept(hi, h.id, d));
+      let cls = future ? 'future' : '';
+      if (d === TODAY) cls += ' today';
+      let dots = [];
+      if (filter === 'all') {
+        dots = keptHabits.map((h) => ({ color: h.color }));
+      } else if (keptHabits.some((h) => h.id === filter)) {
+        const h = HABITS.find((x) => x.id === filter);
+        cls += ' kept c-' + h.color;
+      }
+      cells.push({
+        num: d, cls, dots,
+        label: 'October ' + d + (future ? ', still ahead' : ': ' + keptHabits.length + ' kept')
+      });
+    }
+    cells.push({ num: '', cls: 'blank', dots: [], label: '' });
+
+    const moons = [];
+    for (let d = 1; d <= TODAY; d++) {
+      const m = MOODS[d];
+      if (d === TODAY) moons.push({ cls: 'today', d: '', label: 'October ' + d + ': not yet reflected' });
+      else if (m === undefined) moons.push({ cls: 'none', d: '', label: 'October ' + d + ': no reflection' });
+      else moons.push({ cls: '', d: MOON[m], label: 'October ' + d + ': ' + MOOD_NAMES[m] });
+    }
+
+    const filters = [{ id: 'all', name: 'All habits', color: 'all' }].concat(HABITS).map((f) => ({
+      ...f, on: f.id === filter ? 'on' : '', pressed: f.id === filter ? 'true' : 'false',
+      pick: () => this.setState({ filter: f.id })
+    }));
+
+    return {
+      isWeek, isMonth: !isWeek,
+      titleLead: isWeek ? 'This week,' : 'October,',
+      segClass: isWeek ? '' : 'month',
+      weekPressed: isWeek ? 'true' : 'false',
+      monthPressed: isWeek ? 'false' : 'true',
+      showWeek: () => this.setState({ view: 'week' }),
+      showMonth: () => this.setState({ view: 'month' }),
+      week, rows, cells, moons, filters,
+      monthSummary: 'Seventeen days in, and you showed up on ' + NUM[showedUp] + ' of them.',
+      companion: HABITS[best].name + ' kept you company most often — on ' + NUM[totals[best]] + ' of seventeen days.'
+    };
+  }
+}
+</script>
+</body>
+</html>

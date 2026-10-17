@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Your first habits</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--tone:#5B6845}
+.c-sand{--tint:#F2E8D6;--tone:#8C7147}
+.c-dusk{--tint:#F2E4DC;--tone:#90604E}
+.c-mist{--tint:#E1E8E9;--tone:#536F76}
+.c-stone{--tint:#EBE6DE;--tone:#6C6458}
+.back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#5C574C;text-decoration:none;transition:background-color .25s,color .25s}
+.back:hover{background:#ECE6DA;color:#2D2B26}
+.tile{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:12px;border-radius:18px;border:1px solid #E3DCCF;background:#FBF9F4;text-align:left;transition:background-color .35s ease,border-color .35s ease,transform .18s ease}
+.tile:hover{border-color:#D3CABA;background:#FDFBF7}
+.tile:active{transform:scale(.98)}
+.tile.on{background:var(--tint);border-color:var(--tone)}
+.tile .glyph{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone);transition:background-color .35s}
+.tile.on .glyph{background:#FBF9F4}
+.tile .badge{position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--tone);color:#FBF9F4;box-shadow:0 0 0 2px var(--tint);opacity:0;transform:scale(.5);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.4,.64,1)}
+.tile.on .badge{opacity:1;transform:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;letter-spacing:.01em;text-decoration:none;transition:background-color .25s ease,transform .18s ease}
+.btn:hover{background:#4E5A3A;color:#FBF9F4}
+.btn:active{background:#434D31;transform:scale(.98)}
+.btn.blank{background:transparent;color:#2D2B26;box-shadow:inset 0 0 0 1px #D3CABA}
+.btn.blank:hover{background:#ECE6DA;color:#2D2B26}
+@keyframes settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.settle{animation:settle .8s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main style="width: 390px; height: 844px; position: relative; display: flex; flex-direction: column; padding: 0 28px 36px; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <p class="sr">Step 3 of 3</p>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 44px; margin: 0 -10px">
+    <a class="back" href="Promise.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6"></path></svg></a>
+    <div aria-hidden="true" style="display: flex; align-items: center; gap: 6px">
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #A5B39C"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #A5B39C"></span>
+      <span style="width: 18px; height: 6px; border-radius: 3px; background: #5B6845"></span>
+    </div>
+    <span style="width: 44px" aria-hidden="true"></span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 36px">
+    <p class="settle" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Your first habits</p>
+    <h1 class="settle d1" style="margin: 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.14; letter-spacing: -0.01em">What would you like to <em style="font-style: italic; color: #5B6845">tend to?</em></h1>
+    <p class="settle d1" style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">Choose one or two to begin. You can always add more later.</p>
+  </div>
+
+  <ul class="settle d2" style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="8">
+      <li style="display: flex">
+        <button class="tile c-{{o.color}} {{o.on}}" type="button" aria-pressed="{{o.pressed}}" onClick="{{o.toggle}}" style="flex: 1">
+          <span class="glyph" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="{{o.icon}}"></path></svg>
+            <span class="badge"><svg class="ic" viewBox="0 0 24 24" width="12" height="12" style="stroke-width: 2.4"><path d="M6.5 12.5l3.5 3.5 7.5-8"></path></svg></span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 15px; font-weight: 500; line-height: 1.3">{{o.name}}</span>
+            <span style="font-size: 12px; line-height: 1.35; color: #736D60">{{o.detail}}</span>
+          </span>
+        </button>
+      </li>
+    </sc-for>
+  </ul>
+
+  <p class="settle d3" aria-live="polite" style="margin: 16px 0 0; min-height: 20px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.35; color: #5C574C; text-align: center">{{hint}}</p>
+
+  <div style="flex: 1"></div>
+  <div class="settle d3" style="display: flex; flex-direction: column; gap: 12px">
+    <a class="btn {{ctaClass}}" href="{{startHref}}">{{ctaLabel}}</a>
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #736D60">Everything can be changed, rested or let go later.</p>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const ICONS = {
+  read: 'M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13',
+  move: 'M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4',
+  meditate: 'M19 12a7 7 0 1 1-3.5-6.06',
+  journal: 'M4.5 19.5l3.8-.9L18.8 8.1a2.1 2.1 0 0 0-3-3L5.4 15.7l-.9 3.8zM14.3 6.6l3 3',
+  water: 'M12 3.8c3 3.5 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.2 5.5-9.7z',
+  rest: 'M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z',
+  sun: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6',
+  tea: 'M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5zM16 11h1.3a2.3 2.3 0 0 1 0 4.6H16M9 4c-.6.8.6 1.7 0 2.5M12.5 4c-.6.8.6 1.7 0 2.5'
+};
+const OPTIONS = [
+  { id: 'read', name: 'Read', detail: 'A few pages', color: 'sand' },
+  { id: 'move', name: 'Move', detail: 'Any movement', color: 'moss' },
+  { id: 'meditate', name: 'Meditate', detail: 'Ten minutes', color: 'sage' },
+  { id: 'journal', name: 'Journal', detail: 'Three lines', color: 'dusk' },
+  { id: 'water', name: 'Drink water', detail: 'Eight glasses', color: 'mist' },
+  { id: 'rest', name: 'Rest', detail: 'An earlier night', color: 'stone' },
+  { id: 'sun', name: 'Step outside', detail: 'A little sky', color: 'sand' },
+  { id: 'tea', name: 'Tea ritual', detail: 'One slow cup', color: 'stone' }
+];
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { picked: ['meditate', 'read'] };
+  }
+  toggle(id) {
+    const picked = (this.state && this.state.picked) || [];
+    this.setState({ picked: picked.indexOf(id) >= 0 ? picked.filter((p) => p !== id) : picked.concat(id) });
+  }
+  renderVals() {
+    const picked = (this.state && this.state.picked) || [];
+    const n = picked.length;
+    let hint = 'A lovely place to start.';
+    if (n === 0) hint = 'Or begin with nothing at all — that’s fine too.';
+    if (n >= 4) hint = 'That’s a full page. Two or three often feels lighter.';
+    return {
+      options: OPTIONS.map((o) => {
+        const on = picked.indexOf(o.id) >= 0;
+        return { ...o, icon: ICONS[o.id], on: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.toggle(o.id) };
+      }),
+      hint,
+      ctaLabel: n === 0 ? 'Start with a blank page' : 'Begin with ' + WORDS[n] + (n === 1 ? ' habit' : ' habits'),
+      ctaClass: n === 0 ? 'blank' : '',
+      startHref: n === 0 ? 'Empty.dc.html' : 'Today.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

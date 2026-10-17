@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Add a habit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--mid:#A5B39C;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--mid:#9EA67C;--tone:#5B6845}
+.c-sand{--tint:#F2E8D6;--mid:#D2BC93;--tone:#8C7147}
+.c-dusk{--tint:#F2E4DC;--mid:#CDA391;--tone:#90604E}
+.c-mist{--tint:#E1E8E9;--mid:#A3B6BA;--tone:#536F76}
+.c-stone{--tint:#EBE6DE;--mid:#BBB2A5;--tone:#6C6458}
+.label{display:block;margin:0 0 12px;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:17px;line-height:1.3;color:#5C574C}
+.label b{font-family:'Instrument Sans',system-ui,sans-serif;font-style:normal;font-weight:500;font-size:13px;color:#736D60;margin-left:6px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#2D2B26;border:1px solid #E3DCCF;text-decoration:none;transition:background-color .25s,border-color .25s}
+.icon-btn:hover{background:#ECE6DA;border-color:#D3CABA;color:#2D2B26}
+.habit{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px 10px 10px;border:1px solid #E3DCCF;border-radius:20px;background:#FBF9F4;text-align:left;transition:background-color .5s ease,border-color .5s ease,transform .2s ease}
+.habit:hover{border-color:#D3CABA}
+.habit:active{transform:scale(.985)}
+.habit.done{background:var(--tint);border-color:var(--tint)}
+.glyph{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone);transition:background-color .5s ease,color .5s ease}
+.habit.done .glyph{background:#FBF9F4}
+.name{font-size:16px;font-weight:500;line-height:1.3;color:#2D2B26}
+.name.placeholder{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:17px;color:#736D60}
+.meta{font-size:13px;line-height:1.35;color:#736D60}
+.habit.done .meta{color:#5C574C}
+.check{position:relative;flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #CFC6B5;display:grid;place-items:center;color:#FBF9F4;transition:background-color .35s ease,border-color .35s ease}
+.habit:hover .check{border-color:var(--tone)}
+.habit.done .check{background:var(--tone);border-color:var(--tone)}
+.check .ic{stroke-width:2}
+.check .ic path{stroke-dasharray:15;stroke-dashoffset:15;transition:stroke-dashoffset .5s cubic-bezier(.22,.61,.36,1) .12s}
+.habit.done .check .ic path{stroke-dashoffset:0}
+.ring{position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--tone);opacity:0;pointer-events:none}
+.habit.done .ring{animation:breathe 1.1s cubic-bezier(.22,.61,.36,1)}
+@keyframes breathe{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+.rail{display:flex;gap:8px;overflow-x:auto;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid #E3DCCF;background:#FBF9F4;font-size:14px;color:#2D2B26;transition:background-color .3s ease,border-color .3s ease,transform .18s ease}
+.chip .ic{color:var(--tone)}
+.chip:hover{border-color:#D3CABA}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--tint);border-color:var(--tone)}
+.field{width:100%;min-height:52px;padding:8px 0 10px;border:0;border-bottom:1px solid #D3CABA;border-radius:0;background:transparent;font-family:'Newsreader',Georgia,serif;font-size:24px;color:#2D2B26;transition:border-color .3s ease}
+.field::placeholder{color:#736D60;font-style:italic}
+.field:focus{outline:none;border-bottom-color:#5B6845;box-shadow:0 1px 0 #5B6845}
+.icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.icon-pick{min-height:56px;border-radius:16px;border:1px solid #E3DCCF;background:#FBF9F4;display:grid;place-items:center;color:#5C574C;transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .18s ease}
+.icon-pick:hover{border-color:#D3CABA;color:#2D2B26}
+.icon-pick:active{transform:scale(.95)}
+.icon-pick.on{background:var(--tint);border-color:var(--tone);color:var(--tone)}
+.swatches{display:flex;justify-content:space-between}
+.swatch{width:44px;height:44px;border-radius:50%;background:var(--mid);display:grid;place-items:center;color:#2D2B26;box-shadow:0 0 0 0 #F5F1E9,0 0 0 0 var(--tone);transition:box-shadow .35s cubic-bezier(.22,.61,.36,1),transform .18s ease}
+.swatch:hover{transform:scale(1.05)}
+.swatch.on{box-shadow:0 0 0 3px #F5F1E9,0 0 0 4.5px var(--tone)}
+.swatch svg{opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.4,.64,1)}
+.swatch.on svg{opacity:1;transform:none}
+.opt{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border-radius:18px;border:1px solid #E3DCCF;background:#FBF9F4;text-align:left;transition:background-color .35s ease,border-color .35s ease}
+.opt:hover{border-color:#D3CABA}
+.opt.on{background:var(--tint);border-color:var(--tone)}
+.radio{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC6B5;display:grid;place-items:center;transition:border-color .3s}
+.radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--tone);transform:scale(0);transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+.opt.on .radio{border-color:var(--tone)}
+.opt.on .radio::after{transform:scale(1)}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .35s ease}
+.reveal.open{grid-template-rows:1fr;opacity:1}
+.reveal>div{overflow:hidden}
+.day{width:44px;height:44px;border-radius:50%;border:1px solid #E3DCCF;background:#FBF9F4;font-size:13px;font-weight:500;color:#5C574C;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.day:hover{border-color:var(--tone)}
+.day.on{background:var(--tone);border-color:var(--tone);color:#FBF9F4}
+.step{width:44px;height:44px;border-radius:50%;border:1px solid #D3CABA;display:grid;place-items:center;color:#2D2B26;transition:background-color .25s}
+.step:hover{background:#ECE6DA}
+.seg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:#ECE6DA}
+.seg4 button{min-height:44px;border-radius:999px;font-size:13px;font-weight:500;color:#5C574C;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease}
+.seg4 button:hover{color:#2D2B26}
+.seg4 button.on{background:#FBF9F4;color:#2D2B26;box-shadow:0 1px 2px rgba(45,43,38,.08)}
+.more{width:100%;display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid #E3DCCF;border-bottom:1px solid #E3DCCF;font-size:15px;color:#2D2B26;text-align:left}
+.more:hover{color:#465134}
+.more .plus{transition:transform .45s cubic-bezier(.22,.61,.36,1);color:#736D60}
+.more[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.note{display:block;width:100%;min-height:104px;margin-top:14px;padding:12px 16px;border-radius:16px;border:1px solid #E3DCCF;background:#FBF9F4;font-family:'Newsreader',Georgia,serif;font-size:17px;line-height:1.5;resize:none}
+.note::placeholder{color:#736D60;font-style:italic}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 24px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;letter-spacing:.01em;text-decoration:none;transition:background-color .25s ease,transform .18s ease}
+.btn:hover{background:#4E5A3A;color:#FBF9F4}
+.btn:active{background:#434D31;transform:scale(.98)}
+.btn[disabled]{background:#DDD5C6;color:#5C574C;cursor:default;transform:none}
+@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.settle{animation:settle .8s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main class="c-{{color}}" style="width: 390px; height: 1540px; display: flex; flex-direction: column; padding: 0 24px 40px; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 48px; min-height: 92px">
+    <a class="icon-btn" href="Today.dc.html" aria-label="Close without saving"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></a>
+    <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">New habit</p>
+    <span style="width: 44px" aria-hidden="true"></span>
+  </div>
+
+  <h1 class="settle" style="margin: 18px 0 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15; letter-spacing: -0.01em">Something small, worth <em style="font-style: italic; color: var(--tone)">returning to.</em></h1>
+
+  <div class="settle d1" style="margin-top: 24px">
+    <button class="habit {{previewState}}" type="button" aria-pressed="{{previewPressed}}" onClick="{{togglePreview}}">
+      <span class="glyph" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="{{iconPath}}"></path></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span class="name {{nameClass}}">{{displayName}}</span>
+        <span class="meta">{{summary}}</span>
+      </span>
+      <span class="check" aria-hidden="true"><span class="ring"></span><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span>
+    </button>
+    <p style="margin: 10px 0 0; text-align: center; font-size: 13px; color: #736D60">How it will sit on your Today page — tap to try it.</p>
+  </div>
+
+  <fieldset class="settle d2" style="margin-top: 32px">
+    <legend class="label">Begin with a suggestion</legend>
+    <div class="rail">
+      <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="6">
+        <button class="chip c-{{s.color}} {{s.on}}" type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}">
+          <svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+          {{s.name}}
+        </button>
+      </sc-for>
+    </div>
+  </fieldset>
+
+  <div class="settle d3" style="margin-top: 30px">
+    <label class="label" for="habit-name">What would you like to tend to?</label>
+    <input id="habit-name" class="field" type="text" autocomplete="off" placeholder="e.g. Water the plants" value="{{name}}" onChange="{{setName}}">
+  </div>
+
+  <fieldset style="margin-top: 30px">
+    <legend class="label">Icon</legend>
+    <div class="icons">
+      <sc-for list="{{icons}}" as="i" hint-placeholder-count="10">
+        <button class="icon-pick {{i.on}}" type="button" aria-label="{{i.label}}" aria-pressed="{{i.pressed}}" onClick="{{i.pick}}">
+          <svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="{{i.path}}"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+  </fieldset>
+
+  <fieldset style="margin-top: 30px">
+    <legend class="label">Colour <b>{{colorName}}</b></legend>
+    <div class="swatches">
+      <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
+        <button class="swatch c-{{c.id}} {{c.on}}" type="button" aria-label="{{c.name}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">
+          <svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="stroke-width: 2"><path d="M6.5 12.5l3.5 3.5 7.5-8"></path></svg>
+        </button>
+      </sc-for>
+    </div>
+  </fieldset>
+
+  <fieldset style="margin-top: 30px">
+    <legend class="label">Rhythm</legend>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{rhythms}}" as="r" hint-placeholder-count="3">
+        <button class="opt {{r.on}}" type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}">
+          <span class="radio" aria-hidden="true"></span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 500">{{r.title}}</span>
+            <span style="font-size: 13px; color: #5C574C">{{r.sub}}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div class="reveal {{daysOpen}}">
+      <div>
+        <div style="display: flex; justify-content: space-between; padding-top: 14px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+            <button class="day {{d.on}}" type="button" aria-label="{{d.long}}" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}">{{d.s}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="reveal {{weeklyOpen}}">
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 0">
+          <button class="step" type="button" aria-label="Fewer times" onClick="{{fewer}}"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 12h12"></path></svg></button>
+          <p aria-live="polite" style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 20px">{{timesLabel}}</p>
+          <button class="step" type="button" aria-label="More times" onClick="{{more}}"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset style="margin-top: 30px">
+    <legend class="label">Time of day</legend>
+    <div class="seg4">
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+        <button class="{{p.on}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button>
+      </sc-for>
+    </div>
+  </fieldset>
+
+  <div style="margin-top: 28px">
+    <button class="more" type="button" aria-expanded="{{noteExpanded}}" aria-controls="note-body" onClick="{{toggleNote}}">
+      <svg class="ic plus" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg>
+      <span style="flex: 1">A note to yourself <span style="color: #736D60">· optional</span></span>
+    </button>
+    <div id="note-body" class="reveal {{noteOpen}}">
+      <div>
+        <label for="habit-note" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Why this matters to you</label>
+        <textarea id="habit-note" class="note" placeholder="Why does this matter to you? So my mornings begin a little slower…" value="{{note}}" onChange="{{setNote}}"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{canSave}}" hint-placeholder-val="{{ true }}">
+      <a class="btn" href="Today.dc.html">Add to my days</a>
+    </sc-if>
+    <sc-if value="{{cannotSave}}" hint-placeholder-val="{{ false }}">
+      <button class="btn" type="button" disabled>Give it a name to begin</button>
+    </sc-if>
+    <p style="margin: 0; text-align: center; font-size: 13px; color: #736D60">You can change, rest or let go of it anytime.</p>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1540}}'>
+const ICONS = {
+  leaf: 'M12 20.5v-7M12 13.5c0-4.2 3-7.5 8-7.5 0 5.2-3 7.5-8 7.5zM12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5z',
+  read: 'M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13',
+  move: 'M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4',
+  meditate: 'M19 12a7 7 0 1 1-3.5-6.06',
+  journal: 'M4.5 19.5l3.8-.9L18.8 8.1a2.1 2.1 0 0 0-3-3L5.4 15.7l-.9 3.8zM14.3 6.6l3 3',
+  water: 'M12 3.8c3 3.5 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.2 5.5-9.7z',
+  rest: 'M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z',
+  sun: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6',
+  tea: 'M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5zM16 11h1.3a2.3 2.3 0 0 1 0 4.6H16M9 4c-.6.8.6 1.7 0 2.5M12.5 4c-.6.8.6 1.7 0 2.5',
+  breath: 'M3.5 9.5h10a2.5 2.5 0 1 0-2.5-2.5M3.5 14.5h13a2.5 2.5 0 1 1-2.5 2.5M3.5 12h6'
+};
+const ICON_LIST = [
+  { id: 'leaf', label: 'Sprout' }, { id: 'read', label: 'Book' }, { id: 'move', label: 'Movement' },
+  { id: 'meditate', label: 'Open circle' }, { id: 'journal', label: 'Pencil' }, { id: 'water', label: 'Water drop' },
+  { id: 'rest', label: 'Moon' }, { id: 'sun', label: 'Sun' }, { id: 'tea', label: 'Tea cup' }, { id: 'breath', label: 'Breath' }
+];
+const COLOR_LIST = [
+  { id: 'sage', name: 'Sage' }, { id: 'moss', name: 'Moss' }, { id: 'sand', name: 'Sand' },
+  { id: 'dusk', name: 'Dusk' }, { id: 'mist', name: 'Mist' }, { id: 'stone', name: 'Stone' }
+];
+const SUGGESTIONS = [
+  { name: 'Read', icon: 'read', color: 'sand', part: 'evening' },
+  { name: 'Move', icon: 'move', color: 'moss', part: 'morning' },
+  { name: 'Meditate', icon: 'meditate', color: 'sage', part: 'morning' },
+  { name: 'Journal', icon: 'journal', color: 'dusk', part: 'evening' },
+  { name: 'Drink water', icon: 'water', color: 'mist', part: 'anytime' },
+  { name: 'Rest', icon: 'rest', color: 'stone', part: 'evening' }
+];
+const RHYTHMS = [
+  { id: 'daily', title: 'Every day', sub: 'A daily touchstone' },
+  { id: 'days', title: 'On certain days', sub: 'Choose the days that fit your week' },
+  { id: 'weekly', title: 'A few times a week', sub: 'Any days you like — no schedule' }
+];
+const PARTS = [
+  { id: 'morning', label: 'Morning' }, { id: 'afternoon', label: 'Afternoon' },
+  { id: 'evening', label: 'Evening' }, { id: 'anytime', label: 'Anytime' }
+];
+const DAYS = [
+  { s: 'M', short: 'Mon', long: 'Monday' }, { s: 'T', short: 'Tue', long: 'Tuesday' }, { s: 'W', short: 'Wed', long: 'Wednesday' },
+  { s: 'T', short: 'Thu', long: 'Thursday' }, { s: 'F', short: 'Fri', long: 'Friday' }, { s: 'S', short: 'Sat', long: 'Saturday' },
+  { s: 'S', short: 'Sun', long: 'Sunday' }
+];
+const TIMES = ['', 'Once a week', 'Twice a week', 'Three times a week', 'Four times a week', 'Five times a week', 'Six times a week'];
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = {
+      name: 'Water the plants', icon: 'leaf', color: 'sage', rhythm: 'days', days: [0, 2, 5],
+      times: 3, part: 'morning', noteOpen: false, note: '', previewDone: false
+    };
+  }
+  set(patch) { this.setState(patch); }
+  renderVals() {
+    const st = this.state || {};
+    const name = st.name || '';
+    const days = st.days || [];
+    let rhythm = 'Every day';
+    if (st.rhythm === 'days') {
+      const picked = DAYS.filter((d, i) => days.indexOf(i) >= 0).map((d) => d.short);
+      if (picked.length === 0) rhythm = 'Choose a few days';
+      else if (picked.length === 7) rhythm = 'Every day';
+      else if (picked.length === 1) rhythm = 'On ' + DAYS[days[0]].long + 's';
+      else rhythm = picked.slice(0, -1).join(', ') + ' & ' + picked[picked.length - 1];
+    }
+    if (st.rhythm === 'weekly') rhythm = TIMES[st.times];
+    const part = PARTS.find((p) => p.id === st.part) || PARTS[3];
+    const color = COLOR_LIST.find((c) => c.id === st.color) || COLOR_LIST[0];
+    const hasName = name.trim().length > 0;
+    return {
+      color: st.color,
+      colorName: color.name,
+      name,
+      displayName: hasName ? name : 'Your new habit',
+      nameClass: hasName ? '' : 'placeholder',
+      summary: rhythm + ' · ' + part.label,
+      iconPath: ICONS[st.icon],
+      previewState: st.previewDone ? 'done' : '',
+      previewPressed: st.previewDone ? 'true' : 'false',
+      togglePreview: () => this.set({ previewDone: !st.previewDone }),
+      setName: (e) => this.set({ name: e.target.value }),
+      suggestions: SUGGESTIONS.map((s) => {
+        const on = s.name === name;
+        return { ...s, icon: ICONS[s.icon], on: on ? 'on' : '', pressed: on ? 'true' : 'false',
+          pick: () => this.set({ name: s.name, icon: s.icon, color: s.color, part: s.part, rhythm: 'daily' }) };
+      }),
+      icons: ICON_LIST.map((i) => {
+        const on = i.id === st.icon;
+        return { ...i, path: ICONS[i.id], on: on ? 'on' : '', pressed: on ? 'true' : 'false', pick: () => this.set({ icon: i.id }) };
+      }),
+      colors: COLOR_LIST.map((c) => {
+        const on = c.id === st.color;
+        return { ...c, on: on ? 'on' : '', pressed: on ? 'true' : 'false', pick: () => this.set({ color: c.id }) };
+      }),
+      rhythms: RHYTHMS.map((r) => {
+        const on = r.id === st.rhythm;
+        return { ...r, on: on ? 'on' : '', pressed: on ? 'true' : 'false', pick: () => this.set({ rhythm: r.id }) };
+      }),
+      daysOpen: st.rhythm === 'days' ? 'open' : '',
+      weeklyOpen: st.rhythm === 'weekly' ? 'open' : '',
+      days: DAYS.map((d, i) => {
+        const on = days.indexOf(i) >= 0;
+        return { ...d, on: on ? 'on' : '', pressed: on ? 'true' : 'false',
+          pick: () => this.set({ days: on ? days.filter((x) => x !== i) : days.concat(i) }) };
+      }),
+      timesLabel: TIMES[st.times],
+      fewer: () => this.set({ times: Math.max(1, st.times - 1) }),
+      more: () => this.set({ times: Math.min(6, st.times + 1) }),
+      parts: PARTS.map((p) => {
+        const on = p.id === st.part;
+        return { ...p, on: on ? 'on' : '', pressed: on ? 'true' : 'false', pick: () => this.set({ part: p.id }) };
+      }),
+      noteExpanded: st.noteOpen ? 'true' : 'false',
+      noteOpen: st.noteOpen ? 'open' : '',
+      toggleNote: () => this.set({ noteOpen: !st.noteOpen }),
+      note: st.note || '',
+      setNote: (e) => this.set({ note: e.target.value }),
+      canSave: hasName,
+      cannotSave: !hasName
+    };
+  }
+}
+</script>
+</body>
+</html>

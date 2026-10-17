@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Design language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dots-ic circle{fill:currentColor}
+.c-sage{--tint:#E4E9DD;--mid:#A5B39C;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--mid:#9EA67C;--tone:#5B6845}
+.c-sand{--tint:#F2E8D6;--mid:#D2BC93;--tone:#8C7147}
+.c-dusk{--tint:#F2E4DC;--mid:#CDA391;--tone:#90604E}
+.c-mist{--tint:#E1E8E9;--mid:#A3B6BA;--tone:#536F76}
+.c-stone{--tint:#EBE6DE;--mid:#BBB2A5;--tone:#6C6458}
+.sec-head{display:flex;align-items:baseline;gap:20px;padding-bottom:16px;border-bottom:1px solid #E3DCCF;margin-bottom:32px}
+.sec-num{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:18px;color:#736D60}
+.sec-title{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:34px;letter-spacing:-0.01em}
+.sec-note{margin:0 0 0 auto;max-width:440px;text-align:right;font-size:14px;line-height:1.5;color:#5C574C}
+.sub{margin:0 0 14px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#736D60}
+.cap{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#736D60}
+.habit{width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px 10px 10px;border:1px solid #E3DCCF;border-radius:20px;background:#FBF9F4}
+.habit.is-hover{border-color:#D3CABA;background:#FDFBF7}
+.habit.is-press{transform:scale(.985);border-color:#D3CABA}
+.habit.is-focus{outline:2px solid #5B6845;outline-offset:3px}
+.habit.done{background:var(--tint);border-color:var(--tint)}
+.glyph{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone)}
+.habit.done .glyph{background:#FBF9F4}
+.name{font-size:16px;font-weight:500;line-height:1.3}
+.meta{font-size:13px;line-height:1.35;color:#736D60}
+.habit.done .meta{color:#5C574C}
+.check{position:relative;flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #CFC6B5;display:grid;place-items:center;color:#FBF9F4}
+.habit.is-hover .check{border-color:var(--tone)}
+.habit.done .check{background:var(--tone);border-color:var(--tone)}
+.check .ic{stroke-width:2}
+.habit:not(.done) .check .ic{opacity:0}
+.ring{position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--tone);opacity:.35;transform:scale(1.55)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;text-decoration:none}
+.btn.quiet{background:transparent;color:#2D2B26;box-shadow:inset 0 0 0 1px #D3CABA}
+.btn.off{background:#DDD5C6;color:#5C574C}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid #E3DCCF;background:#FBF9F4;font-size:14px;color:#2D2B26}
+.chip .ic{color:var(--tone)}
+.chip.on{background:var(--tint);border-color:var(--tone)}
+.chip.prompt{border-style:dashed;border-color:#CFC6B5;color:#5C574C;min-height:40px;padding:0 14px;font-size:13px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:210px;padding:4px;border-radius:999px;background:#ECE6DA}
+.seg span{min-height:40px;display:grid;place-items:center;border-radius:999px;font-size:14px;font-weight:500;color:#5C574C}
+.seg span.on{background:#FBF9F4;color:#2D2B26;box-shadow:0 1px 2px rgba(45,43,38,.08)}
+.switch{position:relative;width:48px;height:28px;border-radius:999px;background:#DDD5C6}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FBF9F4;box-shadow:0 1px 2px rgba(45,43,38,.15)}
+.switch.on{background:#5B6845}
+.switch.on::after{transform:translateX(20px)}
+.tabbar{display:flex;justify-content:space-around;padding:8px 20px 14px;border-top:1px solid #E3DCCF}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;padding-top:8px;color:#736D60;font-size:12px;font-weight:500}
+.tab.on{color:#2D2B26}
+.tab.on::before{content:"";position:absolute;top:-9px;width:20px;height:2px;border-radius:2px;background:#5B6845}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:#5C574C}
+.icon-cell .g{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone)}
+.moon-o{fill:#ECE6DA;stroke:#8C8577;stroke-width:1.2}
+.moon-f{fill:#5B6845}
+.spec{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #E3DCCF}
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid #E3DCCF}
+</style>
+</helmet>
+<div style="width: 1280px; height: 4080px; overflow: hidden; padding: 80px 80px 96px; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif">
+
+  <header>
+    <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Stillness · Design language · Version one</p>
+    <h1 style="margin: 18px 0 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.02; letter-spacing: -0.025em">A quiet sanctuary, <em style="font-style: italic; color: #5B6845">not a dashboard.</em></h1>
+    <p style="margin: 20px 0 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: #5C574C">Stillness is a notebook for gentle habits. Every surface is warm paper, every mark is soft, and every word chooses kindness over urgency. People should open it because it feels good — never because they feel behind.</p>
+    <ol style="list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
+      <li style="padding-top: 16px; border-top: 1px solid #D3CABA"><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; color: #736D60">i.</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 500">Calm over urgency</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">No red, no countdowns, no badges asking for attention.</p></li>
+      <li style="padding-top: 16px; border-top: 1px solid #D3CABA"><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; color: #736D60">ii.</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 500">Clarity over complexity</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">One obvious action per screen: tap the thing you did.</p></li>
+      <li style="padding-top: 16px; border-top: 1px solid #D3CABA"><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; color: #736D60">iii.</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 500">Encouragement, not games</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">No points or streaks. Words that notice, gently.</p></li>
+      <li style="padding-top: 16px; border-top: 1px solid #D3CABA"><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; color: #736D60">iv.</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 500">Progress over perfection</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">We keep what you did, and never count what you didn’t.</p></li>
+      <li style="padding-top: 16px; border-top: 1px solid #D3CABA"><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 16px; color: #736D60">v.</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 500">Fewer, better moments</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #5C574C">Small decisions, generous space, room to breathe.</p></li>
+    </ol>
+  </header>
+
+  <section style="margin-top: 88px" aria-labelledby="s-colour">
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="s-colour" class="sec-title">Colour</h2><p class="sec-note">Warm paper and soft ink. Depth comes from tone, never from shadow. One olive accent carries every primary action.</p></div>
+    <p class="sub">Paper &amp; ink</p>
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px">
+      <li><div style="height: 84px; border-radius: 16px; background: #F5F1E9; box-shadow: inset 0 0 0 1px #E3DCCF"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Paper</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#F5F1E9</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">The ground</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #F0EADF; box-shadow: inset 0 0 0 1px #E3DCCF"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Dusk paper</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#F0EADF</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Evening ground</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #E3DCCF"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Card</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#FBF9F4</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Raised rows</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #ECE6DA"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Oat</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#ECE6DA</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Quiet fills</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #E3DCCF"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Line</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#E3DCCF</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Hairlines</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #E4E9DD"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Sage wash</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#E4E9DD</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Calm highlight</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #5B6845"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Olive</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#5B6845</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Primary action</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #736D60"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Faint ink</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#736D60</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Captions</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #5C574C"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Soft ink</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#5C574C</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Supporting text</p></li>
+      <li><div style="height: 84px; border-radius: 16px; background: #2D2B26"></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Ink</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">#2D2B26</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #736D60">Words</p></li>
+    </ul>
+
+    <p class="sub" style="margin-top: 44px">Habit colours · tint, mid, tone</p>
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+      <li class="c-sage"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Sage</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">E4E9DD · A5B39C · 62755A</p></li>
+      <li class="c-moss"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Moss</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">E7E7D5 · 9EA67C · 5B6845</p></li>
+      <li class="c-sand"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Sand</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">F2E8D6 · D2BC93 · 8C7147</p></li>
+      <li class="c-dusk"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Dusk</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">F2E4DC · CDA391 · 90604E</p></li>
+      <li class="c-mist"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Mist</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">E1E8E9 · A3B6BA · 536F76</p></li>
+      <li class="c-stone"><div style="display: flex; height: 72px; border-radius: 16px; overflow: hidden"><span style="flex: 1; background: var(--tint)"></span><span style="flex: 1; background: var(--mid)"></span><span style="flex: 1; background: var(--tone)"></span></div><p style="margin: 10px 0 0; font-size: 14px; font-weight: 500">Stone</p><p style="margin: 2px 0 0; font-size: 12px; color: #5C574C">EBE6DE · BBB2A5 · 6C6458</p></li>
+    </ul>
+    <p style="margin: 22px 0 0; font-size: 14px; line-height: 1.6; color: #5C574C">Tint fills a kept row, mid paints calendar marks and swatches, tone carries icons and the check. Contrast on paper — ink 12.5:1 · soft ink 6.4:1 · faint ink 4.6:1 · ivory on olive 5.7:1. Faint ink never sits on oat; soft ink does.</p>
+  </section>
+
+  <div style="margin-top: 88px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px">
+    <section aria-labelledby="s-type">
+      <div class="sec-head"><span class="sec-num">02</span><h2 id="s-type" class="sec-title">Type</h2><p class="sec-note">A literary serif for feeling, a clear sans for doing.</p></div>
+      <div style="display: flex; flex-direction: column">
+        <div class="spec" style="padding-top: 0"><p style="margin: 6px 0 0; font-size: 12px; line-height: 1.5; color: #736D60">Display<br>Newsreader 40–58</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 52px; line-height: 1.04; letter-spacing: -0.02em">Good morning, <em style="color: #5B6845">Mika.</em></p></div>
+        <div class="spec"><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: #736D60">Title<br>Newsreader 40 / 44</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em">October, <em style="color: #5B6845">so far.</em></p></div>
+        <div class="spec"><p style="margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: #736D60">Heading<br>Newsreader 28 / 34</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.2">A blank page, and nothing to prove.</p></div>
+        <div class="spec"><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #736D60">Voice<br>Newsreader italic 18 / 26</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.45; color: #5C574C">There’s no rush today. Begin wherever feels kind.</p></div>
+        <div class="spec"><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #736D60">Body<br>Instrument Sans 16 / 24</p><p style="margin: 0; font-size: 16px; line-height: 1.55">Not a scoreboard — a notebook for gentle habits, kept one day at a time.</p></div>
+        <div class="spec"><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #736D60">Label<br>Instrument Sans 15 · 500</p><p style="margin: 0; font-size: 15px; font-weight: 500">Morning walk</p></div>
+        <div class="spec"><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #736D60">Caption<br>Instrument Sans 13</p><p style="margin: 0; font-size: 13px; color: #736D60">Kept at 7:12 · Around the block counts</p></div>
+        <div class="spec" style="border-bottom: 0"><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #736D60">Eyebrow<br>12 · caps · +0.14em</p><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Saturday · 17 October</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-space">
+      <div class="sec-head"><span class="sec-num">03</span><h2 id="s-space" class="sec-title">Space &amp; shape</h2></div>
+      <p class="sub">Spacing · 4-point rhythm</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">4</span><span style="width: 8px; height: 10px; border-radius: 3px; background: #A5B39C"></span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">8</span><span style="width: 16px; height: 10px; border-radius: 3px; background: #A5B39C"></span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">12</span><span style="width: 24px; height: 10px; border-radius: 3px; background: #A5B39C"></span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">16</span><span style="width: 32px; height: 10px; border-radius: 3px; background: #A5B39C"></span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">24</span><span style="width: 48px; height: 10px; border-radius: 3px; background: #A5B39C"></span><span style="font-size: 12px; color: #736D60">screen gutter</span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">32</span><span style="width: 64px; height: 10px; border-radius: 3px; background: #A5B39C"></span><span style="font-size: 12px; color: #736D60">between sections</span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">48</span><span style="width: 96px; height: 10px; border-radius: 3px; background: #A5B39C"></span></li>
+        <li style="display: flex; align-items: center; gap: 16px"><span style="width: 28px; font-size: 12px; color: #5C574C">64</span><span style="width: 128px; height: 10px; border-radius: 3px; background: #A5B39C"></span><span style="font-size: 12px; color: #736D60">desktop rhythm</span></li>
+      </ul>
+
+      <p class="sub" style="margin-top: 40px">Corners · soft, never sharp</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+        <li><div style="height: 64px; border-radius: 14px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #D3CABA"></div><p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5C574C">14 · nav</p></li>
+        <li><div style="height: 64px; border-radius: 18px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #D3CABA"></div><p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5C574C">18 · options</p></li>
+        <li><div style="height: 64px; border-radius: 20px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #D3CABA"></div><p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5C574C">20 · habit rows</p></li>
+        <li><div style="height: 64px; border-radius: 24px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #D3CABA"></div><p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5C574C">24 · panels</p></li>
+        <li><div style="height: 64px; border-radius: 999px; background: #FBF9F4; box-shadow: inset 0 0 0 1px #D3CABA"></div><p style="margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #5C574C">Pill · actions</p></li>
+      </ul>
+
+      <p class="sub" style="margin-top: 40px">Depth · lines, not shadows</p>
+      <div style="display: flex; gap: 16px">
+        <div style="flex: 1; padding: 18px; border-radius: 20px; border: 1px solid #E3DCCF; background: #FBF9F4"><p style="margin: 0; font-size: 14px; font-weight: 500">1px hairline</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #5C574C">Rows and panels sit on paper with a single warm line.</p></div>
+        <div style="flex: 1; padding: 18px; border-radius: 20px; background: #ECE6DA"><p style="margin: 0; font-size: 14px; font-weight: 500">Tonal fill</p><p style="margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: #5C574C">Invitations and notes step forward by tone alone.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top: 88px" aria-labelledby="s-comp">
+    <div class="sec-head"><span class="sec-num">04</span><h2 id="s-comp" class="sec-title">Components</h2><p class="sec-note">The habit row is the heart of the app: one tap, a soft fill, a check that draws itself, and a single breath of a ring.</p></div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px" aria-hidden="true">
+        <div><p class="cap">Resting</p><div class="habit c-sand"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Read</span><span class="meta">A few pages before bed</span></span><span class="check"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+        <div><p class="cap">Hover</p><div class="habit c-sand is-hover"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Read</span><span class="meta">A few pages before bed</span></span><span class="check"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+        <div><p class="cap">Pressed</p><div class="habit c-sand is-press"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Read</span><span class="meta">A few pages before bed</span></span><span class="check"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+        <div><p class="cap">Keyboard focus</p><div class="habit c-sand is-focus"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Read</span><span class="meta">A few pages before bed</span></span><span class="check"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+        <div><p class="cap">Kept · the breath</p><div class="habit c-sage done"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M19 12a7 7 0 1 1-3.5-6.06"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Meditate</span><span class="meta">Kept just now</span></span><span class="check"><span class="ring"></span><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+        <div><p class="cap">Kept</p><div class="habit c-moss done"><span class="glyph"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4"></path></svg></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span class="name">Morning walk</span><span class="meta">Kept at 8:05</span></span><span class="check"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M7 12.5l3.2 3.2L17 9"></path></svg></span></div></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 30px" aria-hidden="true">
+        <div><p class="cap">Actions</p><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span class="btn">Begin gently</span><span class="btn quiet">Edit</span><span class="btn off">Give it a name to begin</span></div></div>
+        <div><p class="cap">Chips · suggestion, chosen, prompt</p><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span class="chip c-sand"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg>Read</span><span class="chip c-sage on"><svg class="ic" viewBox="0 0 24 24" width="18" height="18"><path d="M19 12a7 7 0 1 1-3.5-6.06"></path></svg>Meditate</span><span class="chip prompt">+ A small win</span></div></div>
+        <div><p class="cap">Controls</p><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><div class="seg"><span class="on">Week</span><span>Month</span></div><span class="switch"></span><span class="switch on"></span></div></div>
+        <div><p class="cap">Navigation · three quiet tabs</p><div style="max-width: 390px; border-radius: 20px; background: #F5F1E9; box-shadow: inset 0 0 0 1px #E3DCCF; overflow: hidden; padding-top: 10px"><div class="tabbar"><span class="tab on"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 9V6M6.6 11.4L4.9 9.7M17.4 11.4l1.7-1.7"></path></svg>Today</span><span class="tab"><svg class="dots-ic" viewBox="0 0 24 24" width="22" height="22"><circle cx="6" cy="6" r="1.5"></circle><circle cx="12" cy="6" r="1.5"></circle><circle cx="18" cy="6" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle><circle cx="6" cy="18" r="1.5"></circle><circle cx="12" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle></svg>Progress</span><span class="tab"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 4a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 4zM4 15.5c1.3 0 2.7-1.5 4-1.5s2.7 1.5 4 1.5 2.7-1.5 4-1.5 2.7 1.5 4 1.5M7 19.5c1 0 2-1 3-1s2 1 3 1 2-1 3-1"></path></svg>Reflect</span></div></div></div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5C574C">Every tap target is at least 44 px. Selected states change fill and border together, so they never rely on colour alone. Focus is always a visible olive ring.</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top: 88px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px">
+    <section aria-labelledby="s-icons">
+      <div class="sec-head"><span class="sec-num">05</span><h2 id="s-icons" class="sec-title">Icons</h2><p class="sec-note">1.5 px strokes, round ends, 24 px grid. Drawn, not filled.</p></div>
+      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 12px">
+        <li class="icon-cell c-sand"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13"></path></svg></span>Read</li>
+        <li class="icon-cell c-moss"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4"></path></svg></span>Move</li>
+        <li class="icon-cell c-sage"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M19 12a7 7 0 1 1-3.5-6.06"></path></svg></span>Meditate</li>
+        <li class="icon-cell c-dusk"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M4.5 19.5l3.8-.9L18.8 8.1a2.1 2.1 0 0 0-3-3L5.4 15.7l-.9 3.8zM14.3 6.6l3 3"></path></svg></span>Journal</li>
+        <li class="icon-cell c-mist"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.8c3 3.5 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.2 5.5-9.7z"></path></svg></span>Water</li>
+        <li class="icon-cell c-stone"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z"></path></svg></span>Rest</li>
+        <li class="icon-cell c-sage"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M12 20.5v-7M12 13.5c0-4.2 3-7.5 8-7.5 0 5.2-3 7.5-8 7.5zM12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5z"></path></svg></span>Sprout</li>
+        <li class="icon-cell c-sand"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6"></path></svg></span>Sun</li>
+        <li class="icon-cell c-stone"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5zM16 11h1.3a2.3 2.3 0 0 1 0 4.6H16M9 4c-.6.8.6 1.7 0 2.5M12.5 4c-.6.8.6 1.7 0 2.5"></path></svg></span>Tea</li>
+        <li class="icon-cell c-mist"><span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="24" height="24"><path d="M3.5 9.5h10a2.5 2.5 0 1 0-2.5-2.5M3.5 14.5h13a2.5 2.5 0 1 1-2.5 2.5M3.5 12h6"></path></svg></span>Breath</li>
+      </ul>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #E3DCCF; color: #2D2B26">
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5C574C"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="color: #2D2B26"><path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 9V6M6.6 11.4L4.9 9.7M17.4 11.4l1.7-1.7"></path></svg>Today · a sunrise</span>
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5C574C"><svg class="dots-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="color: #2D2B26"><circle cx="6" cy="6" r="1.5"></circle><circle cx="12" cy="6" r="1.5"></circle><circle cx="18" cy="6" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle><circle cx="6" cy="18" r="1.5"></circle><circle cx="12" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle></svg>Progress · calendar dots</span>
+        <span style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5C574C"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="color: #2D2B26"><path d="M12 4a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 4zM4 15.5c1.3 0 2.7-1.5 4-1.5s2.7 1.5 4 1.5 2.7-1.5 4-1.5 2.7 1.5 4 1.5M7 19.5c1 0 2-1 3-1s2 1 3 1 2-1 3-1"></path></svg>Reflect · moon on water</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-marks">
+      <div class="sec-head"><span class="sec-num">06</span><h2 id="s-marks" class="sec-title">Marks</h2><p class="sec-note">Progress is drawn like ink on a calendar, never as a score.</p></div>
+      <p class="sub">Moods · phases of the moon</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between">
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #5C574C"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="M16 5a11 11 0 0 1 0 22a8 11 0 0 0 0-22z"></path></svg>Heavy</li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #5C574C"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="M16 5a11 11 0 0 1 0 22a4 11 0 0 0 0-22z"></path></svg>Tender</li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #5C574C"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="M16 5a11 11 0 0 1 0 22z"></path></svg>Steady</li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #5C574C"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="M16 5a11 11 0 0 1 0 22a5 11 0 0 1 0-22z"></path></svg>Light</li>
+        <li style="display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: #5C574C"><svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="M16 5a11 11 0 0 1 0 22a11 11 0 0 1 0-22z"></path></svg>Radiant</li>
+      </ul>
+
+      <p class="sub" style="margin-top: 36px">Calendar language</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px">
+        <li style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #2D2B26"><span style="width: 30px; display: grid; place-items: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: #62755A"></span></span>Kept</li>
+        <li style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #2D2B26"><span style="width: 30px; display: grid; place-items: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #D9D1C2"></span></span>A quiet day — never a cross</li>
+        <li style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #2D2B26"><span style="width: 30px; display: grid; place-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #5B6845"></span></span>Today</li>
+        <li style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #2D2B26"><span style="width: 30px; display: grid; place-items: center"><span style="width: 4px; height: 4px; border-radius: 50%; background: #D3CABA"></span></span>Still ahead</li>
+      </ul>
+      <div style="display: flex; align-items: center; gap: 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #E3DCCF">
+        <span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9D1C2; display: grid; place-items: center"><span style="width: 11px; height: 11px; border-radius: 50%; background: #5B6845; opacity: .82"></span></span>
+        <span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9D1C2; display: grid; place-items: center"><span style="width: 17px; height: 17px; border-radius: 50%; background: #5B6845; opacity: .82"></span></span>
+        <span style="width: 34px; height: 34px; border-radius: 50%; border: 1px solid #D9D1C2; display: grid; place-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #5B6845; opacity: .82"></span></span>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5C574C">Fullness discs show how much of a day was tended — a moon filling, not a bar to complete.</p>
+      </div>
+    </section>
+  </div>
+
+  <div style="margin-top: 88px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px">
+    <section aria-labelledby="s-motion">
+      <div class="sec-head"><span class="sec-num">07</span><h2 id="s-motion" class="sec-title">Motion</h2></div>
+      <div style="display: flex; gap: 28px; align-items: flex-end; margin-bottom: 8px">
+        <figure style="margin: 0"><svg viewBox="-6 -6 132 132" width="120" height="120" role="img" aria-label="Settle easing curve, fast start and long soft landing"><path d="M0 120H120M0 0V120" fill="none" stroke="#E3DCCF"></path><path d="M0 120C26.4 46.8 43.2 0 120 0" fill="none" stroke="#5B6845" style="stroke-width: 2; stroke-linecap: round"></path></svg><figcaption style="margin-top: 8px; font-size: 12px; color: #5C574C">Settle · (.22, .61, .36, 1)</figcaption></figure>
+        <figure style="margin: 0"><svg viewBox="-6 -6 132 132" width="120" height="120" role="img" aria-label="Draw easing curve, slow in and slow out"><path d="M0 120H120M0 0V120" fill="none" stroke="#E3DCCF"></path><path d="M0 120C78 120 42 0 120 0" fill="none" stroke="#8C7147" style="stroke-width: 2; stroke-linecap: round"></path></svg><figcaption style="margin-top: 8px; font-size: 12px; color: #5C574C">Draw · (.65, 0, .35, 1)</figcaption></figure>
+      </div>
+      <div class="spec"><p style="margin: 0; font-size: 14px; font-weight: 500">Arrive</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5C574C">700–800 ms on Settle. Fade in and rise 8 px, staggered by 60 ms, so a screen unfolds rather than appears.</p></div>
+      <div class="spec"><p style="margin: 0; font-size: 14px; font-weight: 500">Check-off</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5C574C">Row fills with its tint over 500 ms, the check draws in 500 ms after a 120 ms pause, then one ring breathes outward and fades over 1.1 s.</p></div>
+      <div class="spec"><p style="margin: 0; font-size: 14px; font-weight: 500">Press</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5C574C">200 ms, scale to 0.985 — a soft give, like pressing paper.</p></div>
+      <div class="spec"><p style="margin: 0; font-size: 14px; font-weight: 500">Expand</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5C574C">450 ms height on Settle with a 350 ms fade; the plus turns 45° into a close mark.</p></div>
+      <div class="spec" style="border-bottom: 0"><p style="margin: 0; font-size: 14px; font-weight: 500">Reduced motion</p><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5C574C">Every animation and transition is switched off. States change instantly; nothing is lost but the movement.</p></div>
+    </section>
+
+    <section aria-labelledby="s-voice">
+      <div class="sec-head"><span class="sec-num">08</span><h2 id="s-voice" class="sec-title">Voice</h2><p class="sec-note">Warm, brief, never keeping score.</p></div>
+      <div class="voice" style="padding-top: 0"><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Instead of</p><p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Stillness says</p></div>
+      <div class="voice"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“You broke your 12-day streak.”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">Welcome back. Pick up wherever feels right.</p></div>
+      <div class="voice"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“3 habits overdue!”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">Your evening walk is here whenever you are.</p></div>
+      <div class="voice"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“33% complete today.”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">2 of 6 tended · a gentle start.</p></div>
+      <div class="voice"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“Don’t forget to log your mood!”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">Nothing. Reflection waits quietly until you visit.</p></div>
+      <div class="voice"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“Delete habit?”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">Let it go, with thanks. Its history stays.</p></div>
+      <div class="voice" style="border-bottom: 0"><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">“You missed Thursday.”</p><p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 18px; line-height: 1.45">Thursday was quiet — that’s part of the rhythm, too.</p></div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

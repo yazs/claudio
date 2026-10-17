@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Edit habit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button,input{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--mid:#A5B39C;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--mid:#9EA67C;--tone:#5B6845}
+.c-sand{--tint:#F2E8D6;--mid:#D2BC93;--tone:#8C7147}
+.c-dusk{--tint:#F2E4DC;--mid:#CDA391;--tone:#90604E}
+.c-mist{--tint:#E1E8E9;--mid:#A3B6BA;--tone:#536F76}
+.c-stone{--tint:#EBE6DE;--mid:#BBB2A5;--tone:#6C6458}
+.section-label{display:flex;align-items:center;gap:12px;margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:17px;color:#5C574C}
+.section-label::after{content:"";flex:1;height:1px;background:#E3DCCF}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:8px;font-size:15px;color:#5C574C;text-decoration:none;transition:color .25s}
+.back:hover{color:#2D2B26}
+.save-link{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;color:#465134;text-decoration:none}
+.save-link:hover{color:#2D2B26}
+.title-field{width:100%;padding:2px 0 4px;border:0;border-bottom:1px solid transparent;background:transparent;font-family:'Newsreader','Iowan Old Style',Georgia,serif;font-size:38px;line-height:1.1;letter-spacing:-0.015em;color:#2D2B26;transition:border-color .3s}
+.title-field:hover{border-bottom-color:#E3DCCF}
+.title-field:focus{outline:none;border-bottom-color:#5B6845}
+.thread{display:grid;grid-template-rows:repeat(7,10px);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);row-gap:8px}
+.td{justify-self:center;align-self:center;border-radius:50%}
+.td.kept{width:9px;height:9px;background:var(--tone)}
+.td.quiet{width:5px;height:5px;background:#D9D1C2}
+.td.today{width:9px;height:9px;border:1.5px solid var(--tone)}
+.td.future{width:3px;height:3px;background:#E3DCCF}
+.row{border-bottom:1px solid #E3DCCF}
+.row-head{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;text-align:left;font-size:15px;color:#2D2B26;transition:color .25s}
+.row-head:hover{color:#465134}
+.row-head .val{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#5C574C}
+.row-head .chev{color:#736D60;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.row-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .35s ease}
+.reveal.open{grid-template-rows:1fr;opacity:1}
+.reveal>div{overflow:hidden}
+.mini-dot{width:14px;height:14px;border-radius:50%;background:var(--mid);box-shadow:inset 0 0 0 1px rgba(45,43,38,.08)}
+.icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-bottom:18px}
+.icon-pick{min-height:52px;border-radius:16px;border:1px solid #E3DCCF;background:#FBF9F4;display:grid;place-items:center;color:#5C574C;transition:background-color .3s,border-color .3s,color .3s}
+.icon-pick:hover{border-color:#D3CABA;color:#2D2B26}
+.icon-pick.on{background:var(--tint);border-color:var(--tone);color:var(--tone)}
+.swatches{display:flex;justify-content:space-between;padding:4px 4px 20px}
+.swatch{width:44px;height:44px;border-radius:50%;background:var(--mid);display:grid;place-items:center;color:#2D2B26;transition:box-shadow .35s cubic-bezier(.22,.61,.36,1),transform .18s ease}
+.swatch:hover{transform:scale(1.05)}
+.swatch.on{box-shadow:0 0 0 3px #F5F1E9,0 0 0 4.5px var(--tone)}
+.swatch svg{opacity:0;transition:opacity .25s}
+.swatch.on svg{opacity:1}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #E3DCCF;background:#FBF9F4;font-size:14px;color:#5C574C;transition:background-color .3s,border-color .3s,color .3s}
+.pill:hover{border-color:#D3CABA;color:#2D2B26}
+.pill.on{background:var(--tint);border-color:var(--tone);color:#2D2B26}
+.switch{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:#DDD5C6;transition:background-color .35s ease}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FBF9F4;box-shadow:0 1px 2px rgba(45,43,38,.15);transition:transform .4s cubic-bezier(.34,1.3,.64,1)}
+.switch[aria-checked="true"]{background:#5B6845}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.gentle{width:100%;display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:18px;border:1px solid #E3DCCF;background:#FBF9F4;text-align:left;transition:background-color .3s,border-color .3s}
+.gentle:hover{border-color:#D3CABA;background:#FDFBF7}
+.gentle.on{background:#EBE6DE;border-color:#BBB2A5}
+.gentle .g{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ECE6DA;color:#5C574C}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:6px 12px;border-radius:999px;background:#F5F1E9;font-size:13px;color:#5C574C}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 24px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;letter-spacing:.01em;text-decoration:none;transition:background-color .25s ease,transform .18s ease}
+.btn:hover{background:#4E5A3A;color:#FBF9F4}
+.btn:active{background:#434D31;transform:scale(.98)}
+@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.settle{animation:settle .8s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main class="c-{{color}}" style="width: 390px; height: 1340px; display: flex; flex-direction: column; padding: 0 24px 40px; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 48px; margin-left: -6px">
+    <a class="back" href="Today.dc.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6"></path></svg>Today</a>
+    <a class="save-link" href="Today.dc.html">Save</a>
+  </div>
+
+  <header class="settle" style="margin-top: 20px">
+    <span style="width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--tone); transition: background-color .5s, color .5s" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" style="stroke-width: 1.3"><path d="{{iconPath}}"></path></svg></span>
+    <label for="habit-title" class="sr">Habit name</label>
+    <input id="habit-title" class="title-field" type="text" value="{{name}}" onChange="{{setName}}" style="margin-top: 16px">
+    <p style="margin: 6px 0 0; font-size: 14px; color: #5C574C">{{summary}}</p>
+  </header>
+
+  <section class="settle d1" style="margin-top: 32px" aria-labelledby="time-with">
+    <h2 id="time-with" class="section-label">Your time with this</h2>
+    <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #736D60">
+      <span></span><span>Aug</span><span></span><span></span><span></span><span></span><span>Sep</span><span></span><span></span><span></span><span>Oct</span><span></span>
+    </div>
+    <div class="thread" aria-hidden="true" style="margin-top: 8px">
+      <sc-for list="{{thread}}" as="t" hint-placeholder-count="84"><span class="td {{t.c}}"></span></sc-for>
+    </div>
+    <p style="margin: 16px 0 0; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.45; color: #5C574C">{{threadLine}}</p>
+  </section>
+
+  <section style="margin-top: 32px" aria-labelledby="details">
+    <h2 id="details" class="section-label">Details</h2>
+
+    <div class="row">
+      <button class="row-head" type="button" aria-expanded="{{iconExpanded}}" onClick="{{toggleIcon}}">
+        <span style="flex: 1">Icon</span>
+        <span class="val"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="color: var(--tone)"><path d="{{iconPath}}"></path></svg>{{iconLabel}}</span>
+        <svg class="ic chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"></path></svg>
+      </button>
+      <div class="reveal {{iconOpen}}"><div>
+        <div class="icons">
+          <sc-for list="{{icons}}" as="i" hint-placeholder-count="10">
+            <button class="icon-pick {{i.on}}" type="button" aria-label="{{i.label}}" aria-pressed="{{i.pressed}}" onClick="{{i.pick}}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="{{i.path}}"></path></svg></button>
+          </sc-for>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row">
+      <button class="row-head" type="button" aria-expanded="{{colorExpanded}}" onClick="{{toggleColor}}">
+        <span style="flex: 1">Colour</span>
+        <span class="val"><span class="mini-dot" aria-hidden="true"></span>{{colorName}}</span>
+        <svg class="ic chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"></path></svg>
+      </button>
+      <div class="reveal {{colorOpen}}"><div>
+        <div class="swatches">
+          <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
+            <button class="swatch c-{{c.id}} {{c.on}}" type="button" aria-label="{{c.name}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="stroke-width: 2"><path d="M6.5 12.5l3.5 3.5 7.5-8"></path></svg></button>
+          </sc-for>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row">
+      <button class="row-head" type="button" aria-expanded="{{rhythmExpanded}}" onClick="{{toggleRhythm}}">
+        <span style="flex: 1">Rhythm</span>
+        <span class="val">{{rhythmLabel}}</span>
+        <svg class="ic chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"></path></svg>
+      </button>
+      <div class="reveal {{rhythmOpen}}"><div>
+        <div class="pills">
+          <sc-for list="{{rhythms}}" as="r" hint-placeholder-count="3">
+            <button class="pill {{r.on}}" type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}">{{r.label}}</button>
+          </sc-for>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row">
+      <button class="row-head" type="button" aria-expanded="{{partExpanded}}" onClick="{{togglePart}}">
+        <span style="flex: 1">Time of day</span>
+        <span class="val">{{partLabel}}</span>
+        <svg class="ic chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.5 9.5L12 15l5.5-5.5"></path></svg>
+      </button>
+      <div class="reveal {{partOpen}}"><div>
+        <div class="pills">
+          <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+            <button class="pill {{p.on}}" type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row" style="padding: 14px 0">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span id="remind-label" style="flex: 1; font-size: 15px">Gentle reminder</span>
+        <button class="switch" type="button" role="switch" aria-checked="{{remindChecked}}" aria-labelledby="remind-label" onClick="{{toggleRemind}}"></button>
+      </div>
+      <p aria-live="polite" style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #736D60">{{remindLine}}</p>
+    </div>
+  </section>
+
+  <section style="margin-top: 32px" aria-labelledby="breather">
+    <h2 id="breather" class="section-label">If you need a breather</h2>
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px">
+      <button class="gentle {{restClass}}" type="button" aria-pressed="{{restPressed}}" onClick="{{toggleRest}}">
+        <span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 500">{{restTitle}}</span>
+          <span style="font-size: 13px; line-height: 1.45; color: #5C574C">{{restSub}}</span>
+        </span>
+      </button>
+      <a class="gentle" href="Today.dc.html" style="text-decoration: none; color: #2D2B26">
+        <span class="g" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20"><path d="M12 20.5v-7M12 13.5c0-4.2 3-7.5 8-7.5 0 5.2-3 7.5-8 7.5zM12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5z"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 500">Let it go, with thanks</span>
+          <span style="font-size: 13px; line-height: 1.45; color: #5C574C">Archive it gently. Everything it gave you stays in your history.</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <a class="btn" href="Today.dc.html" style="margin-top: 32px">Save changes</a>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1340}}'>
+const ICONS = {
+  leaf: 'M12 20.5v-7M12 13.5c0-4.2 3-7.5 8-7.5 0 5.2-3 7.5-8 7.5zM12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5z',
+  read: 'M12 6.5C10.2 5.2 7.7 4.5 4.5 4.5v13c3.2 0 5.7.7 7.5 2 1.8-1.3 4.3-2 7.5-2v-13c-3.2 0-5.7.7-7.5 2zM12 6.5v13',
+  move: 'M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4',
+  meditate: 'M19 12a7 7 0 1 1-3.5-6.06',
+  journal: 'M4.5 19.5l3.8-.9L18.8 8.1a2.1 2.1 0 0 0-3-3L5.4 15.7l-.9 3.8zM14.3 6.6l3 3',
+  water: 'M12 3.8c3 3.5 5.5 6.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.2 5.5-9.7z',
+  rest: 'M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z',
+  sun: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7L18 18M6 18l1.3-1.3M16.7 7.3L18 6',
+  tea: 'M5 9.5h11V14a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9.5zM16 11h1.3a2.3 2.3 0 0 1 0 4.6H16M9 4c-.6.8.6 1.7 0 2.5M12.5 4c-.6.8.6 1.7 0 2.5',
+  breath: 'M3.5 9.5h10a2.5 2.5 0 1 0-2.5-2.5M3.5 14.5h13a2.5 2.5 0 1 1-2.5 2.5M3.5 12h6'
+};
+const ICON_LIST = [
+  { id: 'leaf', label: 'Sprout' }, { id: 'read', label: 'Book' }, { id: 'move', label: 'Movement' },
+  { id: 'meditate', label: 'Open circle' }, { id: 'journal', label: 'Pencil' }, { id: 'water', label: 'Water drop' },
+  { id: 'rest', label: 'Moon' }, { id: 'sun', label: 'Sun' }, { id: 'tea', label: 'Tea cup' }, { id: 'breath', label: 'Breath' }
+];
+const COLOR_LIST = [
+  { id: 'sage', name: 'Sage' }, { id: 'moss', name: 'Moss' }, { id: 'sand', name: 'Sand' },
+  { id: 'dusk', name: 'Dusk' }, { id: 'mist', name: 'Mist' }, { id: 'stone', name: 'Stone' }
+];
+const RHYTHMS = [
+  { id: 'daily', label: 'Every day' }, { id: 'days', label: 'On certain days' }, { id: 'weekly', label: 'A few times a week' }
+];
+const PARTS = [
+  { id: 'morning', label: 'Morning' }, { id: 'afternoon', label: 'Afternoon' },
+  { id: 'evening', label: 'Evening' }, { id: 'anytime', label: 'Anytime' }
+];
+// Twelve weeks, Mon 27 July – Sun 18 October. The last column is this week.
+const THIS_WEEK = [1, 0, 1, 0, 1, 0];
+const NUM = { 40: 'forty', 41: 'forty-one', 42: 'forty-two', 43: 'forty-three', 44: 'forty-four', 45: 'forty-five', 46: 'forty-six',
+  47: 'forty-seven', 48: 'forty-eight', 49: 'forty-nine', 50: 'fifty', 51: 'fifty-one', 52: 'fifty-two', 53: 'fifty-three',
+  54: 'fifty-four', 55: 'fifty-five', 56: 'fifty-six', 57: 'fifty-seven', 58: 'fifty-eight' };
+
+function thread() {
+  const out = [];
+  for (let i = 0; i < 84; i++) {
+    if (i >= 77) {
+      const k = i - 77;
+      if (k === 6) out.push({ c: 'future' });
+      else if (k === 5) out.push({ c: 'today' });
+      else out.push({ c: THIS_WEEK[k] ? 'kept' : 'quiet' });
+      continue;
+    }
+    const r = Math.abs(Math.sin(i * 7.137 + 3.1) * 15731.743) % 1;
+    out.push({ c: r < 0.64 ? 'kept' : 'quiet' });
+  }
+  return out;
+}
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { name: 'Read', icon: 'read', color: 'sand', rhythm: 'daily', part: 'evening', open: 'color', remind: false, resting: false };
+  }
+  toggle(key) {
+    const open = this.state && this.state.open;
+    this.setState({ open: open === key ? null : key });
+  }
+  renderVals() {
+    const st = this.state || {};
+    const t = thread();
+    const n = t.filter((x) => x.c === 'kept').length;
+    const color = COLOR_LIST.find((c) => c.id === st.color) || COLOR_LIST[0];
+    const icon = ICON_LIST.find((i) => i.id === st.icon) || ICON_LIST[0];
+    const rhythm = RHYTHMS.find((r) => r.id === st.rhythm) || RHYTHMS[0];
+    const part = PARTS.find((p) => p.id === st.part) || PARTS[2];
+    const flag = (key) => (st.open === key ? 'true' : 'false');
+    const cls = (key) => (st.open === key ? 'open' : '');
+    return {
+      color: st.color,
+      name: st.name,
+      setName: (e) => this.setState({ name: e.target.value }),
+      iconPath: ICONS[st.icon],
+      iconLabel: icon.label,
+      summary: rhythm.label + ' · ' + part.label + (st.resting ? ' · resting' : ''),
+      thread: t,
+      threadLine: 'You’ve returned to this on ' + (NUM[n] || n) + ' evenings since late July. That’s a lot of quiet pages.',
+      iconExpanded: flag('icon'), iconOpen: cls('icon'), toggleIcon: () => this.toggle('icon'),
+      colorExpanded: flag('color'), colorOpen: cls('color'), toggleColor: () => this.toggle('color'),
+      rhythmExpanded: flag('rhythm'), rhythmOpen: cls('rhythm'), toggleRhythm: () => this.toggle('rhythm'),
+      partExpanded: flag('part'), partOpen: cls('part'), togglePart: () => this.toggle('part'),
+      colorName: color.name,
+      rhythmLabel: rhythm.label,
+      partLabel: part.label,
+      icons: ICON_LIST.map((i) => ({ ...i, path: ICONS[i.id], on: i.id === st.icon ? 'on' : '', pressed: i.id === st.icon ? 'true' : 'false', pick: () => this.setState({ icon: i.id }) })),
+      colors: COLOR_LIST.map((c) => ({ ...c, on: c.id === st.color ? 'on' : '', pressed: c.id === st.color ? 'true' : 'false', pick: () => this.setState({ color: c.id }) })),
+      rhythms: RHYTHMS.map((r) => ({ ...r, on: r.id === st.rhythm ? 'on' : '', pressed: r.id === st.rhythm ? 'true' : 'false', pick: () => this.setState({ rhythm: r.id }) })),
+      parts: PARTS.map((p) => ({ ...p, on: p.id === st.part ? 'on' : '', pressed: p.id === st.part ? 'true' : 'false', pick: () => this.setState({ part: p.id }) })),
+      remindChecked: st.remind ? 'true' : 'false',
+      toggleRemind: () => this.setState({ remind: !st.remind }),
+      remindLine: st.remind ? 'A soft nudge at 9:30 pm — never more than once, never after you’ve read.' : 'Off. Stillness won’t nudge you unless you ask it to.',
+      restClass: st.resting ? 'on' : '',
+      restPressed: st.resting ? 'true' : 'false',
+      toggleRest: () => this.setState({ resting: !st.resting }),
+      restTitle: st.resting ? 'Resting — welcome it back' : 'Rest this habit for a while',
+      restSub: st.resting ? 'It’s off your Today page for now. Tap whenever you’re ready to return.' : 'It steps off your Today page. Its history stays, untouched.'
+    };
+  }
+}
+</script>
+</body>
+</html>

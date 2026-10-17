@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — Reflection</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button,textarea{font:inherit;color:inherit;margin:0}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--tone:#62755A}
+.c-moss{--tint:#E7E7D5;--tone:#5B6845}
+.section-label{display:flex;align-items:center;gap:12px;margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:400;font-size:17px;color:#5C574C}
+.section-label::after{content:"";flex:1;height:1px;background:#E3DCCF}
+.mood{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:60px;padding:4px 0;font-size:13px;color:#5C574C;transition:color .3s}
+.mood .orb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;transition:background-color .35s ease,box-shadow .35s ease}
+.mood:hover .orb{background:#ECE6DA}
+.mood:active .orb{transform:scale(.95)}
+.mood.on{color:#2D2B26;font-weight:500}
+.mood.on .orb{background:#E4E9DD;box-shadow:0 0 0 1.5px #62755A;animation:nod .7s cubic-bezier(.22,.61,.36,1)}
+.moon-o{fill:#ECE6DA;stroke:#8C8577;stroke-width:1.2}
+.moon-f{fill:#A5B39C;transition:fill .35s}
+.mood.on .moon-o{fill:#FBF9F4}
+.mood.on .moon-f,.moon-f.deep{fill:#5B6845}
+@keyframes nod{40%{transform:scale(1.06)}}
+.lined{display:block;width:100%;min-height:138px;padding:4px 18px 8px;border:1px solid #E3DCCF;border-radius:18px;background-color:#FBF9F4;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#ECE6DA 31px,#ECE6DA 32px);background-position:0 4px;background-attachment:local;font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:32px;color:#2D2B26;resize:none;transition:border-color .3s,box-shadow .3s}
+.lined::placeholder{color:#736D60;font-style:italic}
+.lined:focus{outline:none;border-color:#62755A;box-shadow:0 0 0 3px #E4E9DD}
+.prompt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed #CFC6B5;font-size:13px;color:#5C574C;transition:background-color .25s,border-color .25s,color .25s}
+.prompt:hover{background:#ECE6DA;border-color:#B7AE9F;color:#2D2B26}
+.tag{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 8px;border-radius:999px;background:var(--tint);font-size:14px;color:#2D2B26}
+.tag .ic{color:var(--tone)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 24px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;letter-spacing:.01em;text-decoration:none;transition:background-color .25s ease,transform .18s ease}
+.btn:hover{background:#4E5A3A;color:#FBF9F4}
+.btn:active{background:#434D31;transform:scale(.98)}
+.quiet{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;color:#5C574C;text-decoration:none;border-radius:999px;transition:color .25s}
+.quiet:hover{color:#2D2B26}
+.enso{fill:none;stroke:#5B6845;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:300;animation:draw 1.6s cubic-bezier(.65,0,.35,1) both}
+@keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.entry{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #E3DCCF}
+.tabs{flex:none;display:flex;justify-content:space-around;align-items:flex-start;padding:8px 20px 26px;border-top:1px solid #E3DCCF;background:#F5F1E9}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;min-height:52px;padding-top:8px;border-radius:14px;color:#736D60;font-size:12px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:color .25s}
+.tab:hover{color:#2D2B26}
+.tab[aria-current="page"]{color:#2D2B26}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:-9px;width:20px;height:2px;border-radius:2px;background:#5B6845}
+.dots-ic circle{fill:currentColor}
+@keyframes settle{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.settle{animation:settle .8s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.3s}.d4{animation-delay:.5s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main style="width: 390px; height: 1480px; display: flex; flex-direction: column; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <div style="flex: 1; display: flex; flex-direction: column; padding: 0 24px 32px">
+    <div style="display: flex; align-items: center; min-height: 44px; margin-top: 48px">
+      <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">Saturday evening · 17 October</p>
+    </div>
+
+    <sc-if value="{{writing}}" hint-placeholder-val="{{ true }}">
+      <div>
+        <h1 class="settle" style="margin: 12px 0 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.015em">How did today <em style="font-style: italic; color: #5B6845">feel?</em></h1>
+        <p class="settle d1" style="margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: #5C574C">There’s no right answer. Just notice, and let it be.</p>
+
+        <fieldset class="settle d2" style="margin-top: 28px">
+          <legend class="sr">Today’s mood</legend>
+          <div style="display: flex; justify-content: space-between; margin: 0 -6px">
+            <sc-for list="{{moods}}" as="m" hint-placeholder-count="5">
+              <button class="mood {{m.on}}" type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}">
+                <span class="orb" aria-hidden="true"><svg viewBox="0 0 32 32" width="38" height="38"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f" d="{{m.d}}"></path></svg></span>
+                <span>{{m.name}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </fieldset>
+        <p aria-live="polite" style="margin: 16px 0 0; min-height: 52px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.45; color: #5C574C; text-align: center">{{response}}</p>
+
+        <div style="margin-top: 22px">
+          <label for="note" style="display: block; margin: 0 0 12px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 17px; color: #5C574C">Anything you’d like to remember?</label>
+          <textarea id="note" class="lined" placeholder="A small moment, a thought, a thank-you…" value="{{note}}" onChange="{{setNote}}"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+            <sc-for list="{{prompts}}" as="p" hint-placeholder-count="4">
+              <button class="prompt" type="button" onClick="{{p.use}}"><svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg>{{p.text}}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px">
+          <p style="margin: 0 0 10px; font-size: 13px; color: #5C574C">Today you made time for</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <span class="tag c-sage"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12a7 7 0 1 1-3.5-6.06"></path></svg>Meditate</span>
+            <span class="tag c-moss"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 12c2 0 2.5-4 4.5-4s2.5 8 4.5 8 2.5-8 4.5-8 2.5 4 4.5 4"></path></svg>Morning walk</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 8px">
+          <button class="btn" type="button" onClick="{{keep}}">Keep this reflection</button>
+          <a class="quiet" href="Today.dc.html">Not tonight</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isKept}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 36px 0 12px">
+        <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+          <circle cx="62" cy="58" r="30" fill="#E4E9DD"></circle>
+          <path class="enso" d="M101.4 52.7A42 42 0 1 1 84.1 25.6"></path>
+          <g transform="translate(46 42)"><circle class="moon-o" cx="16" cy="16" r="11" style="fill: #FBF9F4"></circle><path class="moon-f deep" d="{{keptMoon}}"></path></g>
+        </svg>
+        <h1 class="settle d3" style="margin: 20px 0 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.1">Kept.</h1>
+        <p class="settle d3" style="margin: 10px 0 0; max-width: 300px; font-size: 16px; line-height: 1.55; color: #5C574C">Rest well, Mika. This evening is tucked safely into October.</p>
+        <p class="settle d4" style="margin: 18px 0 0; max-width: 310px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.45; color: #2D2B26">{{keptLine}}</p>
+        <div class="settle d4" style="display: flex; gap: 8px; margin-top: 22px">
+          <button class="quiet" type="button" onClick="{{edit}}" style="padding: 0 18px; box-shadow: inset 0 0 0 1px #D3CABA">Edit</button>
+          <a class="quiet" href="Today.dc.html" style="padding: 0 18px; box-shadow: inset 0 0 0 1px #D3CABA">Back to today</a>
+        </div>
+      </div>
+    </sc-if>
+
+    <section style="margin-top: 40px" aria-labelledby="earlier">
+      <h2 id="earlier" class="section-label">Earlier this week</h2>
+      <ul style="list-style: none; margin: 0; padding: 0">
+        <li class="entry">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="flex: none; margin-top: 2px"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f deep" d="M16 5a11 11 0 0 1 0 22a5 11 0 0 1 0-22z"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <p style="margin: 0; font-size: 13px; color: #736D60">Friday · <span style="color: #2D2B26">Light</span></p>
+            <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 17px; line-height: 1.5">Long walk by the river. The air smelled like rain and I didn’t check my phone once.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="flex: none; margin-top: 2px"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f deep" d="M16 5a11 11 0 0 1 0 22a4 11 0 0 0 0-22z"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <p style="margin: 0; font-size: 13px; color: #736D60">Thursday · <span style="color: #2D2B26">Tender</span></p>
+            <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 17px; line-height: 1.5">Didn’t do much today, and that’s alright. Soup, a blanket, an early night.</p>
+          </div>
+        </li>
+        <li class="entry" style="border-bottom: 0">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" style="flex: none; margin-top: 2px"><circle class="moon-o" cx="16" cy="16" r="11"></circle><path class="moon-f deep" d="M16 5a11 11 0 0 1 0 22z"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <p style="margin: 0; font-size: 13px; color: #736D60">Wednesday · <span style="color: #2D2B26">Steady</span></p>
+            <p style="margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 17px; line-height: 1.5">Finished the book. Called Mum. Small, good things.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" href="Today.dc.html">
+      <svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 9V6M6.6 11.4L4.9 9.7M17.4 11.4l1.7-1.7"></path></svg>
+      <span>Today</span>
+    </a>
+    <a class="tab" href="Progress.dc.html">
+      <svg class="dots-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="6" cy="6" r="1.5"></circle><circle cx="12" cy="6" r="1.5"></circle><circle cx="18" cy="6" r="1.5"></circle><circle cx="6" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="18" cy="12" r="1.5"></circle><circle cx="6" cy="18" r="1.5"></circle><circle cx="12" cy="18" r="1.5"></circle><circle cx="18" cy="18" r="1.5"></circle></svg>
+      <span>Progress</span>
+    </a>
+    <a class="tab" href="Reflect.dc.html" aria-current="page">
+      <svg class="ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 4zM4 15.5c1.3 0 2.7-1.5 4-1.5s2.7 1.5 4 1.5 2.7-1.5 4-1.5 2.7 1.5 4 1.5M7 19.5c1 0 2-1 3-1s2 1 3 1 2-1 3-1"></path></svg>
+      <span>Reflect</span>
+    </a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1480}}'>
+const MOON = [
+  'M16 5a11 11 0 0 1 0 22a8 11 0 0 0 0-22z',
+  'M16 5a11 11 0 0 1 0 22a4 11 0 0 0 0-22z',
+  'M16 5a11 11 0 0 1 0 22z',
+  'M16 5a11 11 0 0 1 0 22a5 11 0 0 1 0-22z',
+  'M16 5a11 11 0 0 1 0 22a11 11 0 0 1 0-22z'
+];
+const MOODS = ['Heavy', 'Tender', 'Steady', 'Light', 'Radiant'];
+const RESPONSES = [
+  'Thank you for being honest. Be extra gentle with yourself tonight.',
+  'Tender days ask for soft things. Rest counts.',
+  'Steady is a good place to be.',
+  'Lovely. Notice what made it feel that way.',
+  'Hold on to this one. What made it shine?'
+];
+const PROMPTS = ['Something that made me smile', 'A small win', 'What I’m letting go of', 'A thank-you'];
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { mood: -1, note: '', kept: false };
+  }
+  renderVals() {
+    const st = this.state || {};
+    const mood = typeof st.mood === 'number' ? st.mood : -1;
+    const note = st.note || '';
+    const excerpt = note.trim().length > 70 ? note.trim().slice(0, 68) + '…' : note.trim();
+    let keptLine = 'A quiet entry — simply being here counts.';
+    if (mood >= 0 && excerpt) keptLine = MOODS[mood] + ' · “' + excerpt + '”';
+    else if (mood >= 0) keptLine = 'You felt ' + MOODS[mood].toLowerCase() + ' today.';
+    else if (excerpt) keptLine = '“' + excerpt + '”';
+    return {
+      writing: !st.kept,
+      isKept: !!st.kept,
+      moods: MOODS.map((name, i) => ({
+        name, d: MOON[i], on: mood === i ? 'on' : '', pressed: mood === i ? 'true' : 'false',
+        pick: () => this.setState({ mood: mood === i ? -1 : i })
+      })),
+      response: mood >= 0 ? RESPONSES[mood] : 'Tap whichever feels closest — or skip it entirely.',
+      note,
+      setNote: (e) => this.setState({ note: e.target.value }),
+      prompts: PROMPTS.map((text) => ({
+        text,
+        use: () => this.setState({ note: (note.trim() ? note.replace(/\s+$/, '') + '\n' : '') + text + ' — ' })
+      })),
+      keep: () => this.setState({ kept: true }),
+      edit: () => this.setState({ kept: false }),
+      keptMoon: mood >= 0 ? MOON[mood] : '',
+      keptLine
+    };
+  }
+}
+</script>
+</body>
+</html>

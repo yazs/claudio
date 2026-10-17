@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stillness — A gentle promise</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
+<style>
+body{margin:0;background:#F5F1E9}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+a{color:#465134;text-underline-offset:3px}a:hover{color:#2D2B26}
+:focus-visible{outline:2px solid #5B6845;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-sage{--tint:#E4E9DD;--tone:#62755A}
+.c-sand{--tint:#F2E8D6;--tone:#8C7147}
+.c-mist{--tint:#E1E8E9;--tone:#536F76}
+.glyph{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--tone)}
+.back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#5C574C;text-decoration:none;transition:background-color .25s,color .25s}
+.back:hover{background:#ECE6DA;color:#2D2B26}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;background:#5B6845;color:#FBF9F4;font-size:16px;font-weight:500;letter-spacing:.01em;text-decoration:none;transition:background-color .25s ease,transform .18s ease}
+.btn:hover{background:#4E5A3A;color:#FBF9F4}
+.btn:active{background:#434D31;transform:scale(.98)}
+.why{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 4px;border-top:1px solid #E3DCCF;border-bottom:1px solid #E3DCCF;font-size:15px;color:#2D2B26;text-align:left;transition:color .25s}
+.why:hover{color:#465134}
+.why .chev{transition:transform .45s cubic-bezier(.22,.61,.36,1);color:#736D60}
+.why[aria-expanded="true"] .chev{transform:rotate(45deg)}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .35s ease}
+.reveal.open{grid-template-rows:1fr;opacity:1}
+.reveal>div{overflow:hidden}
+@keyframes settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.settle{animation:settle .8s cubic-bezier(.22,.61,.36,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<main style="width: 390px; height: 844px; position: relative; display: flex; flex-direction: column; padding: 0 28px 36px; background: #F5F1E9; color: #2D2B26; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+  <p class="sr">Step 2 of 3</p>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 44px; margin: 0 -10px">
+    <a class="back" href="Main.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 6L8.5 12l6 6"></path></svg></a>
+    <div aria-hidden="true" style="display: flex; align-items: center; gap: 6px">
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #A5B39C"></span>
+      <span style="width: 18px; height: 6px; border-radius: 3px; background: #5B6845"></span>
+      <span style="width: 6px; height: 6px; border-radius: 3px; background: #D3CABA"></span>
+    </div>
+    <span style="width: 44px" aria-hidden="true"></span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 44px">
+    <p class="settle" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #736D60">A gentle promise</p>
+    <h1 class="settle d1" style="margin: 0; font-family: 'Newsreader', 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.14; letter-spacing: -0.01em">No streaks to lose. Only days you <em style="font-style: italic; color: #5B6845">showed up.</em></h1>
+  </div>
+
+  <ul style="list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px">
+    <li class="settle d2" style="display: flex; gap: 16px; align-items: flex-start">
+      <span class="glyph c-sage" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M12 20.5v-7M12 13.5c0-4.2 3-7.5 8-7.5 0 5.2-3 7.5-8 7.5zM12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.7 2.2 5.5 6.5 5.5z"></path></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35">Small steps count</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">A page, a stretch, a glass of water. Every bit is kept.</p>
+      </div>
+    </li>
+    <li class="settle d3" style="display: flex; gap: 16px; align-items: flex-start">
+      <span class="glyph c-sand" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M20 13.2A8 8 0 1 1 10.8 4 6.2 6.2 0 0 0 20 13.2z"></path></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35">Rest is part of the rhythm</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">A missed day isn’t a failure. It’s simply a day.</p>
+      </div>
+    </li>
+    <li class="settle d4" style="display: flex; gap: 16px; align-items: flex-start">
+      <span class="glyph c-mist" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="22" height="22"><path d="M3.5 9.5h10a2.5 2.5 0 1 0-2.5-2.5M3.5 14.5h13a2.5 2.5 0 1 1-2.5 2.5M3.5 12h6"></path></svg></span>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.35">No nagging, ever</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5C574C">Reminders stay off unless you’d like a soft one.</p>
+      </div>
+    </li>
+  </ul>
+
+  <div class="settle d5" style="margin-top: 32px">
+    <button class="why" type="button" aria-expanded="{{whyExpanded}}" aria-controls="why-body" onClick="{{toggleWhy}}">
+      <span>Why no streaks?</span>
+      <svg class="ic chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6.5v11M6.5 12h11"></path></svg>
+    </button>
+    <div id="why-body" class="reveal {{whyClass}}">
+      <div>
+        <p style="margin: 0; padding: 16px 4px 4px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.5; color: #5C574C">Streaks turn a kind intention into something you can lose. Here we only keep what you did — never what you didn’t.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex: 1"></div>
+  <a class="btn settle d5" href="Choose.dc.html">Continue</a>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { why: false };
+  }
+  renderVals() {
+    const open = !!(this.state && this.state.why);
+    return {
+      whyExpanded: open ? 'true' : 'false',
+      whyClass: open ? 'open' : '',
+      toggleWhy: () => this.setState({ why: !open })
+    };
+  }
+}
+</script>
+</body>
+</html>
