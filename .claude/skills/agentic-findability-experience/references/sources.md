@@ -1,0 +1,248 @@
+# Sources
+
+Primary sources unless marked. "Last checked" is when the claim was reviewed, not evidence that any site complies. Re-check volatile sources before relying on them.
+
+- **GOOG** · Google: Optimizing for generative AI features · https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+  - Supports: Google Search eligibility, content guidance, query fan-out, no need for llms.txt/special schema/chunking, browser agents and UCP.
+  - Limits: Platform guidance; relevant sections reviewed. No ranking guarantee.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 2 Dec 2026: adds Search Console inclusion requirement, browser agents (screenshots, DOM, accessibility tree) and UCP mention.
+- **GCTRL** · Google: Search generative AI control · https://support.google.com/webmasters/answer/16908024
+  - Supports: Include, exclude and inherited setting; applicable search generative features.
+  - Limits: Effective property inheritance matters; not a training control or a Merchant Center override.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Rolled out to all sites 31 Aug 2026; affects AI Overviews, AI Mode, Discover generative features; not a training control.
+- **GREPORT** · Google: Search generative AI performance report · https://support.google.com/webmasters/answer/16984139
+  - Supports: Impressions, clicks and average CTR from AI Overviews and AI Mode, by page, country, date and device. Clicks and average CTR added on 1 Dec 2026, with data back to 18 May 2026; all sites since 31 Aug 2026.
+  - Limits: Excludes Search Labs and the Gemini app; may not show with too few impressions; 1,000-row table limit; check the date range available (data back to 18 May 2026) before comparing periods.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.2: Clicks and average CTR added 1 Dec 2026, with data back to 18 May 2026; API access since 9 Dec 2026.
+- **GAGENT** · Google: User-triggered fetchers · https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+  - Supports: Google-Agent identity, published verification data and robots behavior.
+  - Limits: Not a policy for every provider or for all browser agents.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Google-Agent listed; user-triggered fetchers generally ignore robots.txt; Web Bot Auth experiment (agent.bot.goog).
+- **GCRAWL** · Google: Common crawlers · https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+  - Supports: Googlebot and other common crawlers; Google-Extended is a robots token with no separate user agent; Google intends to support __usage_ai-training in early 2027.
+  - Limits: See GEXT for what Google-Extended controls.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Google-Extended is a robots token with no separate user agent; Google intends to support __usage_ai-training in early 2027. Updated 4 Dec 2026.
+- **BING** · Bing: Webmaster Guidelines · https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a
+  - Supports: Bing Webmaster Guidelines, covering search and AI answers (Copilot, grounding).
+  - Limits: The help page renders as a JavaScript shell; see BING_GL for a summary of the AI-related changes.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Help page renders as a JavaScript shell; the AI-related changes are confirmed through BING_GL (secondary).
+- **BREPORT** · Bing Webmaster Blog: Introducing AI Performance in Bing Webmaster Tools (public preview, 10 Feb 2026) · https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+  - Supports: Total citations, average cited pages, grounding queries (a sample of the key phrases the AI used to retrieve content), page-level citation activity; Copilot, AI summaries in Bing and select partner integrations.
+  - Limits: Public preview. Citations don't show placement, ranking or importance.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Public preview since 10 Feb 2026; metrics and covered experiences confirmed on the Bing blog.
+- **OABOTS** · OpenAI: Bots · https://developers.openai.com/api/docs/bots
+  - Supports: Search, training and user-directed retrieval purposes and identification.
+  - Limits: Recheck current IP data and behavior for each relevant agent.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.1: Opted-out sites can still appear as navigational links in ChatGPT.
+- **ANTH** · Anthropic: Crawlers · https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+  - Supports: ClaudeBot, Claude-SearchBot and Claude-User respect robots.txt.
+  - Limits: Not the same as Anthropic-hosted browser traffic.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: ClaudeBot, Claude-SearchBot, Claude-User; no-AI-training signal recognised from 30 Oct 2026; IPs at claude.com/crawling/bots.json.
+- **ANTHB** · Anthropic: Hosted browsers · https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf
+  - Supports: Claude-Agent token and current published IP verification.
+  - Limits: Browser preferences are separate from crawler/fetcher preferences.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Claude-Agent token; IPs at claude.com/.well-known/sail; robots behaviour not stated.
+- **PERP** · Perplexity: Crawlers · https://docs.perplexity.ai/docs/resources/perplexity-crawlers
+  - Supports: PerplexityBot versus Perplexity-User; robots behavior and IP verification.
+  - Limits: Perplexity-User generally ignores robots; avoid generalizing to other vendors.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: PerplexityBot follows robots; Perplexity-User generally doesn't.
+- **UX** · web.dev: Build agent-friendly websites · https://web.dev/articles/ai-agent-site-ux
+  - Supports: Semantic structure, visibility, usable controls and agent-facing UX.
+  - Limits: Engineering guidance, not proof of WCAG conformance or agent success.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Last updated 1 Apr 2026: ghost elements, semantic HTML, CSS cues, minimum size, stable layout, WebMCP tools.
+- **MSCONTENT** · Microsoft: Content for AI search answers · https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers
+  - Supports: Aligned titles/H1/descriptions, descriptive headings, Q&A, lists and tables, snippable self-contained answers, freshness, JSON-LD, critical info in HTML rather than tabs, PDFs or images.
+  - Limits: Microsoft guidance (Oct 2025); doesn't guarantee selection or describe all AI engines.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Published 8 Oct 2025 (Microsoft Advertising blog); recommendations confirmed.
+- **LABEL** · W3C WAI: Labeling controls · https://www.w3.org/WAI/tutorials/forms/labels/
+  - Supports: Explicit and implicit form labels.
+  - Limits: Informative accessibility guidance.
+  - Type: Primary documentation · Last checked: 2026-11-07 · Stable W3C reference: not re-fetched for this edition
+- **ERROR** · W3C: Understanding error identification · https://www.w3.org/WAI/WCAG22/Understanding/error-identification
+  - Supports: Textual identification of input errors.
+  - Limits: Informative explanation of WCAG success criterion.
+  - Type: Primary documentation · Last checked: 2026-11-07 · Stable W3C reference: not re-fetched for this edition
+- **STATUS** · W3C: Understanding status messages · https://www.w3.org/WAI/WCAG21/Understanding/status-messages
+  - Supports: Programmatically determinable status messages.
+  - Limits: Informative explanation of WCAG success criterion.
+  - Type: Primary documentation · Last checked: 2026-11-07 · Stable W3C reference: not re-fetched for this edition
+- **TARGET** · W3C: Understanding target size minimum · https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+  - Supports: 24 by 24 CSS pixel target criterion, spacing and exceptions.
+  - Limits: WCAG 2.2 SC 2.5.8 is not an unconditional size requirement for every control.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: SC 2.5.8 (AA): 24×24 CSS px with spacing, equivalent, inline, user-agent and essential exceptions.
+- **INPUT** · W3C: Understanding identify input purpose · https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose
+  - Supports: Programmatically identifying applicable personal-data input purposes.
+  - Limits: Does not require autocomplete tokens on every input.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: SC 1.3.5 (AA): applies to fields collecting information about the user.
+- **MCP** · MCP: Tools · https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+  - Supports: Versioned tool discovery, schemas, errors and interaction guidance (2026-07-28 is the current stable revision).
+  - Limits: Requirements apply to implementations of this protocol version.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: 2026-07-28 confirmed as the current stable revision (next planned 2027-03-30).
+- **MCPSEC** · MCP: Security best practices · https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+  - Supports: Authorization and integration security guidance.
+  - Limits: Not a security certification; recheck negotiated version.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Page exists for 2026-07-28: token passthrough forbidden, state handles aren't authentication, least-privilege scopes, consent.
+- **FEED** · OpenAI: Product file upload specification · https://developers.openai.com/commerce/specs/file-upload/products
+  - Supports: Current product-feed fields and conditional requirements.
+  - Limits: Both formerly cited feed URLs resolve here; eligibility and integration path still need checking.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Stable schema: JSONL/CSV/TSV; required fields include price, availability, target_countries and store_country; checkout needs a separately enabled integration.
+- **DISCOVERY** · OpenAI: Powering product discovery · https://openai.com/index/powering-product-discovery-in-chatgpt/
+  - Supports: 24 March 2026 product discovery update and checkout direction.
+  - Limits: Merchant-owned checkout; apps are an optional deeper experience, not a universal checkout destination.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: 24 Mar 2026: feeds via ACP, Shopify Catalog, merchants' own checkout, optional apps.
+- **ACP** · Agentic Commerce Protocol (OpenAI & Stripe): agentic checkout OpenAPI spec, 2026-04-17 · https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/main/spec/2026-04-17/openapi/openapi.agentic_checkout.yaml
+  - Supports: Checkout sessions: create and update return the current cart state; complete must create an order; cancel and retrieve.
+  - Limits: Beta and date-versioned: record the version you deploy. A published spec doesn't establish merchant eligibility.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Latest stable spec 2026-04-17 (beta; OpenAI and Stripe): checkout session create, update, retrieve, complete, cancel; complete creates an order.
+- **ACPRETRY** · ACP: 17 April 2026 changelog · https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/blob/main/changelog/2026-04-17.md
+  - Supports: Idempotency-Key required on POST; replays flagged; same key with a different payload returns 422; a request in flight returns 409.
+  - Limits: Applies to ACP 2026-04-17; other protocols use different status codes.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Idempotency-Key required on POST; same key + different payload = 422 idempotency_conflict; in flight = 409.
+- **UCP** · UCP: Specification overview · https://ucp.dev/specification/overview/
+  - Supports: Business profile at /.well-known/ucp declares version, services and payment handlers (required) and capabilities (optional); spec version 2026-08-25; 409 on key reuse with a different payload.
+  - Limits: Record the version you deploy; required fields depend on the schema.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Spec version 2026-08-25; profile at /.well-known/ucp; 409 on key reuse with a different payload.
+- **GUCP** · Google: UCP merchant integration overview · https://developers.google.com/merchant/ucp/guides/overview
+  - Supports: Native checkout (Google Pay payment handler, order lifecycle updates) or cart transfer via the Cart API; waitlist and Google approval before go-live.
+  - Limits: Markets and access change; merchants with the Merchant Center UCP integration hub follow that path instead.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 19 Oct 2026: native checkout (Google Pay handler, order lifecycle updates) or Cart API path; waitlist and Google approval.
+- **WEBMCP** · WebMCP: Community Group draft · https://webmachinelearning.github.io/webmcp/
+  - Supports: Proposed tools that web pages offer to in-browser agents.
+  - Limits: Draft Community Group Report dated 4 Dec 2026; not a W3C Standard. Verify actual client support.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Draft Community Group Report dated 4 Dec 2026; not a W3C Standard.
+- **OWASP** · OWASP: Prompt Injection · https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  - Supports: Risk and mitigation guidance for untrusted instructions.
+  - Limits: Risk guidance; passing a sample attack suite never proves immunity.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: LLM01:2025 Prompt Injection; mitigations confirmed (least privilege, human approval, segregating external content, filtering, adversarial testing).
+- **WBA** · IETF: HTTP Message Signatures for automated traffic · https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol
+  - Supports: Draft automated-client identity mechanism.
+  - Limits: Active Internet-Draft -01, 29 October 2026; not a final RFC or universal access prerequisite.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: draft-ietf-webbotauth-httpsig-protocol-01, 29 Oct 2026; Internet-Draft, not an RFC.
+- **SPAM** · Google: Spam policies · https://developers.google.com/search/docs/essentials/spam-policies
+  - Supports: Spam includes attempts to manipulate generative AI responses; hidden text and link abuse, link spam, scaled content abuse (including mass-produced AI pages without value).
+  - Limits: Judge purpose and implementation; legitimate accessible hidden text isn't spam. Fake reviews are covered by REVIEWSNIP for review markup.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 23 Nov 2026: includes attempts to manipulate generative AI responses; no separate fake-review policy (see REVIEWSNIP).
+- **INDEXNOW** · IndexNow: Documentation · https://www.indexnow.org/documentation
+  - Supports: Notify participating engines of changed URLs.
+  - Limits: Optional notification mechanism, not guaranteed crawling, indexing or AI selection.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Confirmed: a 200 response only means the URL was received; no indexing guarantee.
+- **IMAGES** · W3C WAI: Images tutorial · https://www.w3.org/WAI/tutorials/images/
+  - Supports: Text alternatives according to image purpose; decorative images use empty alt.
+  - Limits: Informative guidance; media alternatives depend on purpose.
+  - Type: Primary documentation · Last checked: 2026-11-07 · Stable W3C reference: not re-fetched for this edition
+- **SITEMAP** · Google: Build and submit a sitemap · https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+  - Supports: Canonical URLs, sitemap validity and meaningful lastmod.
+  - Limits: Submission does not guarantee indexing.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 7 Dec 2026: canonical URLs; lastmod used only if consistently accurate; submission is a hint.
+- **GAIF** · Google: AI features and your website · https://developers.google.com/search/docs/appearance/ai-features
+  - Supports: Eligibility: indexed, snippet-eligible, meets technical requirements, included via the Search Console setting; no extra AI-specific requirements; Generative AI performance and Insights reports.
+  - Limits: No guarantee of inclusion.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 2 Dec 2026: Generative AI performance report (clicks + impressions) and Insights report listed.
+- **AIPREF** · IETF individual draft: AI training preference signal (shared '__usage_ai-training' robots.txt token) · https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
+  - Supports: Defines the __usage_ai-training robots.txt token (-01, 16 Nov 2026).
+  - Limits: Individual Internet-Draft with no formal IETF standing; check each provider's support (BING_PREF, ANTH, GCRAWL).
+  - Type: Primary documentation · Last checked: 2026-12-08 · Background: Checked for this edition: draft-kelley-aipref-training-preference-signal-01 (16 Nov 2026): individual draft, no formal IETF standing; defines __usage_ai-training.
+- **GTRAIN** · Google Search Central: Supporting a shared AI training control for websites (30 October 2026) · https://developers.google.com/search/blog/2026/10/ai-training-control
+  - Supports: Google plans to interpret a shared AI-training opt-out as a Google-Extended disallow when no explicit Google-Extended preference is set; explicit preferences remain authoritative. Support is targeted for 2027.
+  - Limits: Background only; not used to back any checklist requirement. This announcement describes planned support, not a deployed control or current implementation requirement.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Background: Checked for this edition: Post body couldn't be loaded; Google's plan is confirmed on GCRAWL (early 2027).
+- **BAIP2** · PPC Land: Bing AI Performance adds grounding query - page mapping (24 Mar 2026) · https://ppc.land/bings-ai-search-tool-now-maps-which-pages-fuel-your-brands-citations/
+  - Supports: AI Performance public preview from 10 Feb 2026 (citations, cited pages, grounding queries); query-page mapping from 23 Mar 2026.
+  - Limits: Secondary source. Supports BREPORT, whose help page renders as a JavaScript shell.
+  - Type: Secondary reporting · Last checked: 2026-11-07 · Supporting source for BREPORT
+- **HELPFUL** · Google: Creating helpful, reliable, people-first content · https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+  - Supports: Self-assessment questions on content quality, sourcing and who created the content.
+  - Limits: Stable Google page; not re-fetched in this review.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 5 Oct 2026: content, expertise and Who/How/Why questions confirmed.
+- **CHROME_TOOLKIT** · Chrome: agent-ready toolkit · https://developer.chrome.com/blog/agent-ready-toolkit
+  - Supports: Page interaction diagnostics: accessibility, stability, WebMCP and debugging; not observed commerce success.
+  - Limits: Relevant public documentation reviewed 2026-11-17. No retailer scan, live agent run or universal requirement inferred. Recheck versions before use.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Published 22 Jun 2026: Lighthouse Agentic browsing (M150+), DevTools for Agents, WebMCP; score informational and unbenchmarked.
+- **CHROME_SCORE** · Chrome: agentic browsing scoring · https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring
+  - Supports: Experimental informational audits and pass counts; not a calibrated 0–100 readiness score.
+  - Limits: Relevant public documentation reviewed 2026-11-17. No retailer scan, live agent run or universal requirement inferred. Recheck versions before use.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Experimental; pass-ratio scoring; audits WebMCP, llms.txt/ard.json, accessibility, CLS; Chrome 150+.
+- **CF_READY** · Cloudflare: agent readiness · https://blog.cloudflare.com/agent-readiness
+  - Supports: Launch description of discoverability, content negotiation, access and capability signals; current inventory can differ.
+  - Limits: Relevant public documentation reviewed 2026-11-17. No retailer scan, live agent run or universal requirement inferred. Recheck versions before use.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Published 17 Apr 2026: four scored dimensions; commerce protocols checked but not scored; llms.txt not checked by default.
+- **CF_SCANNER** · Cloudflare: Is Your Site Agent-Ready · https://isitagentready.com/
+  - Supports: Current public check inventory; detecting a standard is not proof of task performance.
+  - Limits: Relevant public documentation reviewed 2026-11-17. No retailer scan, live agent run or universal requirement inferred. Recheck versions before use.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Cloudflare scanner checks presence of standards; no task-performance measurement; AI-generated recommendations.
+- **WAI_BUTTON** · W3C WAI: Button pattern · https://www.w3.org/WAI/ARIA/apg/patterns/button/
+  - Supports: Button roles, states, keyboard activation and focus behavior.
+  - Limits: Accessibility guidance; agent performance requires separate observation.
+  - Type: Primary guidance · Last checked: 2026-11-29 · Stable W3C reference: not re-fetched for this edition
+- **WEBMCP_BP** · Chrome: WebMCP best practices · https://developer.chrome.com/docs/ai/webmcp/best-practices
+  - Supports: Tool lifecycle, application parity, stale state, final actions and cancellation boundaries.
+  - Limits: Apply to implemented WebMCP in a supported client; not a universal search requirement.
+  - Type: Primary guidance · Last checked: 2026-12-08 · Checked for this edition: Best practices confirmed (register when valid, stale state, commit points); WebMCP in origin trial.
+- **BING_PREF** · Microsoft Bing: Your content, your choice: clearer preferences for training and grounding (30 Oct 2026) · https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/
+  - Supports: AI training (robots __usage_ai-training token, meta, header) and page-level AI grounding preferences (Allow / Disallow / DisallowExtended); transition dates 15 Dec 2026, 1 Feb 2027, 1 Mar 2027, 30 Sep 2027.
+  - Limits: Announced; not honoured before 1 Feb 2027. Replaces NoArchive/NoCache as AI preferences.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.1: Transition: publish page-level grounding preference and record the temporary BWT preference by 1 Mar 2027; pages default to Allow until recrawled.
+- **CHROME_ARD** · Chrome for Developers: Lighthouse audit for Agentic Resource Discovery (ard.json) · https://developer.chrome.com/docs/lighthouse/agentic-browsing/ard
+  - Supports: How Lighthouse discovers and validates ard.json manifests (Agentmap in robots.txt, rel=ard, /.well-known/ard.json).
+  - Limits: Experimental audit of a proposed spec; not a Search requirement.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked via search result text for this edition
+- **GMC_UCP** · Google Merchant Center Help: About UCP and UCP-powered checkout · https://support.google.com/merchants/answer/16837055
+  - Supports: UCP-powered checkout on eligible listings in AI Mode and Gemini; PSP must accept Google Pay tokens; phased availability.
+  - Limits: Eligibility and markets change; check your account.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked via search result text for this edition
+- **UCP_CA** · Search Engine Journal: Google brings UCP direct checkout to AI Mode in Canada (Nov 2026) · https://searchenginejournal.com/google-brings-ucp-direct-checkout-to-ai-mode-in-canada/595882
+  - Supports: Canada expansion announced 4 Nov 2026; simpler UCP integration in Merchant Center planned for 2027.
+  - Limits: Secondary reporting.
+  - Type: Secondary reporting · Last checked: 2026-12-08 · Checked via search result text for this edition
+- **GML26** · Google: How we're helping retailers thrive with new UCP features and AI tools (20 May 2026) · https://blog.google/products-and-platforms/products/shopping/shopping-updates-google-marketing-live
+  - Supports: Universal Cart, AP2, UCP category expansion; conversational attributes for product data.
+  - Limits: Product announcements; availability varies by market.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked via search result text for this edition
+- **REVIEWSNIP** · Google: Review snippet structured data · https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+  - Supports: Review and AggregateRating markup guidelines, including self-serving review restrictions.
+  - Limits: Markup doesn't guarantee display.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 8 Sep 2026: self-serving review restriction; no fake or undisclosed incentivized reviews.
+- **DRAG** · W3C: Understanding SC 2.5.7 Dragging Movements · https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements
+  - Supports: Single-pointer alternative for dragging movements (WCAG 2.2 AA).
+  - Limits: Informative explanation of a WCAG criterion.
+  - Type: Primary guidance · Last checked: 2026-12-08 · Checked for this edition: SC 2.5.7 (AA): single-pointer alternative to dragging, with essential and user-agent exceptions.
+- **GESTURE** · W3C: Understanding SC 2.5.1 Pointer Gestures · https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures
+  - Supports: Single-pointer alternative for path-based and multipoint gestures (WCAG A).
+  - Limits: Informative explanation of a WCAG criterion.
+  - Type: Primary guidance · Last checked: n/a · Stable W3C reference: not re-fetched for this edition
+- **HOVER** · W3C: Understanding SC 1.4.13 Content on Hover or Focus · https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus
+  - Supports: Hover/focus content must be dismissible, hoverable and persistent (WCAG AA).
+  - Limits: Informative explanation of a WCAG criterion.
+  - Type: Primary guidance · Last checked: n/a · Stable W3C reference: not re-fetched for this edition
+- **HREFLANG** · Google: Tell Google about localized versions of your page · https://developers.google.com/search/docs/specialty/international/localized-versions
+  - Supports: hreflang and localised versions.
+  - Limits: Helps match market versions in Search; doesn't control AI citation choice.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 21 Sep 2026: HTML, HTTP header and sitemap methods are equivalent.
+- **FACETS** · Google: Managing crawling of faceted navigation URLs · https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
+  - Supports: Crawl and index management for filter URLs.
+  - Limits: Crawl guidance; not about agent usability.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked for this edition: Updated 18 Dec 2025: robots.txt or fragments preferred; 404 for empty filter combinations.
+- **GEXT** · Google: Overview of the Google-Extended token · https://developers.google.com/crawling/docs/google-extended
+  - Supports: Google-Extended restricts downstream training and non-Search grounding for disallowed pages; no separate user agent.
+  - Limits: Doesn't affect Google Search inclusion or ranking.
+  - Type: Primary documentation · Last checked: 2026-12-08 · Checked via search result text for this edition
+- **BING_GL** · Search Engine Journal: Bing adds GEO to official guidelines, expands AI abuse definitions (27 Feb 2026) · https://searchenginejournal.com/bing-adds-geo-to-official-guidelines-expands-ai-abuse-definitions/568442/
+  - Supports: Bing Webmaster Guidelines now cover Copilot and grounding results; NOARCHIVE/NOCACHE effects on AI answers; 'Prompt Injection and AI Manipulation' and artificially engineered language as abuse.
+  - Limits: Secondary summary of the Bing guidelines, whose help page renders as a JavaScript shell. NOARCHIVE/NOCACHE are being replaced as AI preferences (see BING_PREF).
+  - Type: Secondary reporting · Last checked: 2026-12-08 · Checked for this edition
+- **GATTR** · Google Search Central: Attribution and factuality in generative AI features (updated 24 Nov 2026) · https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+  - Supports: Only pages that are indexed and eligible to be shown in Search with a snippet, meeting the technical requirements, can be shown as supporting links; the site must be included in Search generative AI features.
+  - Limits: Google Search only.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.1
+- **GROBOTS** · Google Search Central: Robots meta tag, data-nosnippet and X-Robots-Tag specifications · https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+  - Supports: Robots meta tag and X-Robots-Tag directives (noindex, nosnippet, max-snippet); data-nosnippet as an HTML attribute on span, div and section elements.
+  - Limits: Google Search only; other engines may differ.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.1
+- **GSC_DEC** · Google Search Central Blog: Deeper insights into your Search generative AI and property group performance in Search Console (1 Dec 2026) · https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
+  - Supports: Adds clicks and average CTR to the Generative AI performance reports (Search and Discover); starts rolling out query groups with impression-share ranges in Insights.
+  - Limits: The post body couldn't be loaded directly; details confirmed through consistent secondary coverage and Google's June 2026 launch post. Rollouts are gradual.
+  - Type: Primary announcement · Last checked: 2026-12-09 · Checked for v6.1 via the announcement page and secondary reports
+- **OASHOP** · OpenAI Help: Shopping with ChatGPT Search · https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search
+  - Supports: Product results use merchant and product metadata from third-party providers or directly from merchants; Shopify merchants are covered through Shopify Catalog with no extra work.
+  - Limits: Help article, updated frequently; describes ChatGPT only.
+  - Type: Primary documentation · Last checked: 2026-12-09 · Checked for v6.1 via search result text (the page blocked direct fetching)
